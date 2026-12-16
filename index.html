@@ -411,19 +411,18 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // 1. Reemplaza estos valores con los de tu proyecto en Firebase Console
     const firebaseConfig = {
-      apiKey: "AIzaSyBBj7NEqGvgZr4BB860LT9Ym7g8Lddzovw",
-      authDomain: "chikitracker-f31a9.firebaseapp.com",
-      projectId: "chikitracker-f31a9",
-      storageBucket: "chikitracker-f31a9.firebasestorage.app",
-      messagingSenderId: "830265136808",
-      appId: "1:830265136808:web:9ee9d121bf075d3092d49d"
+      apiKey: "AIzaSyDhimH-wzjSglqclyryBmWQj82auXt0_W4",
+      authDomain: "chikygymtracker.firebaseapp.com",
+      projectId: "chikygymtracker",
+      storageBucket: "chikygymtracker.firebasestorage.app",
+      messagingSenderId: "426626695552",
+      appId: "1:426626695552:web:3c9e296d4dfc74638c4165",
+      measurementId: "G-1S2MK5ED5Z"
     };
 
     const app = initializeApp(firebaseConfig);
 
-    // Caché persistente multiventana para lecturas/escrituras instantáneas y resilientes
     let db;
     try {
       db = initializeFirestore(app, {
@@ -439,16 +438,14 @@
       });
     }
 
-    // Colección compartida en Firestore para la sala de Santi y Chikis
     const ROOM_ID = "chikitrack_santi_chikis_v1";
     const roomRef = doc(db, "gym_rooms", ROOM_ID);
-    const photosDocRef = doc(db, "gym_rooms", `${ROOM_ID}_photos`); // formato viejo (solo lectura, compatibilidad)
-
-    // Fotos: UN documento por foto (cada uno muy por debajo del límite de 1 MB de Firestore)
     const photosColRef = collection(db, "gym_rooms", ROOM_ID, "photos");
+
     function photoDocId(profileKey, exerciseKey) {
       return `${profileKey}--${encodeURIComponent(exerciseKey)}`;
     }
+
     function writePhotoDoc(profileKey, exerciseKey, dataUrl) {
       return setDoc(doc(photosColRef, photoDocId(profileKey, exerciseKey)), {
         profileKey,
@@ -458,7 +455,6 @@
       });
     }
 
-    // Estructura base compartida entre ambos perfiles
     const DEFAULT_SHARED_STATE = {
       profiles: {
         santi: {
@@ -575,7 +571,6 @@
       } catch (_) {}
     }
 
-    // Cola de reintentos automáticos en caso de caída temporal de red
     function readRetryQueue() {
       try {
         return JSON.parse(localStorage.getItem(PENDING_QUEUE_KEY) || "[]");
@@ -619,12 +614,11 @@
           } else if (task.kind === "photo") {
             await writePhotoDoc(task.profileKey, task.exerciseKey, task.payload);
           } else if (task.kind === "photos") {
-            // Cola de la versión anterior: reparte cada foto en su propio documento
             for (const [k, v] of Object.entries(task.payload || {})) {
               await writePhotoDoc(task.profileKey, k, v);
             }
           }
-        } catch (err) {
+        } catch (_) {
           remaining.push(task);
         }
       }
@@ -649,7 +643,6 @@
       if (lbl && text) lbl.textContent = text;
     }
 
-    // Guarda o mezcla cambios del perfil activo en la nube (separando fotos en su propio documento para máxima velocidad)
     export async function syncProfilePatch(profileKey, patchData) {
       const currentBackup = readLocalBackup();
       const currentPhotos = readLocalPhotos();
@@ -676,7 +669,6 @@
         }
       };
 
-      // Guardado local inmediato (0ms)
       writeLocalBackup(nextState);
 
       if (!hasValidFirebaseConfig()) {
@@ -720,7 +712,7 @@
 
       try {
         await Promise.all(writes);
-        updateSyncIndicator("online", "Sincronizado en tiempo real");
+        updateSyncIndicator("online", "Nube OK · guardando en Firebase");
         flushRetryQueue();
       } catch (err) {
         console.warn("Error sincronizando con Firestore, guardado en cola local:", err);
@@ -728,7 +720,6 @@
       }
     }
 
-    // Diagnóstico: escribe un documento de prueba y muestra el error REAL de Firebase en el indicador
     const DIAG_HINTS = {
       "permission-denied": "Reglas de Firestore bloquean la escritura",
       "not-found": "La base de datos Firestore no existe (créala en la consola)",
@@ -738,6 +729,7 @@
       "invalid-argument": "Configuración inválida (revisa apiKey/projectId)",
       "unauthenticated": "apiKey inválida o restringida"
     };
+
     let diagRunning = false;
     async function runCloudDiagnostic() {
       if (diagRunning || !hasValidFirebaseConfig()) return;
@@ -745,7 +737,7 @@
       updateSyncIndicator("syncing", "Probando conexión con Firebase...");
       try {
         await Promise.race([
-          setDoc(doc(db, "gym_rooms", `${ROOM_ID}_diag`), { ping: serverTimestamp() }),
+          setDoc(doc(db, "gym_rooms", `${ROOM_ID}_diag`), { ping: serverTimestamp() }, { merge: true }),
           new Promise((_, reject) => setTimeout(() => reject({ code: "timeout" }), 10000))
         ]);
         updateSyncIndicator("online", "Nube OK · guardando en Firebase");
@@ -759,7 +751,6 @@
     }
     window.runCloudDiagnostic = runCloudDiagnostic;
 
-    // Escucha en tiempo real tanto el estado de rutina/asistencia/peso como el documento dedicado de fotos
     export function subscribeToSharedState(onDataUpdate) {
       const initialMerged = mergePhotosIntoState(readLocalBackup(), readLocalPhotos());
       onDataUpdate(initialMerged);
@@ -813,7 +804,6 @@
               santi: { ...DEFAULT_SHARED_STATE.profiles.santi, ...(cloudData.profiles?.santi || {}) },
               chikis: { ...DEFAULT_SHARED_STATE.profiles.chikis, ...(cloudData.profiles?.chikis || {}) }
             };
-            // Compatibilidad si antes guardaban exercisePhotos dentro de roomRef
             if (latestRoomProfiles.santi.exercisePhotos && Object.keys(latestRoomProfiles.santi.exercisePhotos).length) {
               latestPhotosMap.santi = { ...latestRoomProfiles.santi.exercisePhotos, ...(latestPhotosMap.santi || {}) };
             }
@@ -828,7 +818,7 @@
                 chikis: { ...DEFAULT_SHARED_STATE.profiles.chikis, exercisePhotos: {} }
               },
               updatedAt: serverTimestamp()
-            }).catch(() => {});
+            }, { merge: true }).catch(() => {});
           }
 
           if (snapshot.metadata.hasPendingWrites) {
@@ -844,25 +834,6 @@
         }
       );
 
-      const unsubPhotos = onSnapshot(
-        photosDocRef,
-        { includeMetadataChanges: true },
-        (snapshot) => {
-          if (snapshot.exists()) {
-            const pData = snapshot.data().photos || {};
-            latestPhotosMap = {
-              santi: { ...(latestPhotosMap.santi || {}), ...(pData.santi || {}) },
-              chikis: { ...(latestPhotosMap.chikis || {}), ...(pData.chikis || {}) }
-            };
-            emitCombined();
-          }
-        },
-        (err) => {
-          console.warn("Firestore photos listener warning:", err);
-        }
-      );
-
-      // Fotos nuevas: una por documento en gym_rooms/{sala}/photos
       let photosMigrated = false;
       const unsubPhotoDocs = onSnapshot(
         photosColRef,
@@ -878,7 +849,6 @@
           });
           emitCombined();
 
-          // Una sola vez: sube a la nube las fotos que solo existen en este dispositivo
           if (!photosMigrated && !snapshot.metadata.fromCache) {
             photosMigrated = true;
             ["santi", "chikis"].forEach((pk) => {
@@ -899,12 +869,10 @@
 
       return () => {
         try { unsubRoom(); } catch (_) {}
-        try { unsubPhotos(); } catch (_) {}
         try { unsubPhotoDocs(); } catch (_) {}
       };
     }
 
-    // Registra asistencia automática al terminar una sesión
     export async function logWorkoutAttendance(profileKey, currentProfile, dayLabel, extraMeta = {}) {
       const now = new Date();
       const newEntry = {
@@ -921,7 +889,6 @@
       return nextAttendance;
     }
 
-    // Convierte una imagen a formato cuadrado liviano y comprimido (~480px, JPEG 0.72) para sincronización rápida en Firestore
     export function fileToSquareBase64(file, maxSize = 480, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -942,7 +909,6 @@
             ctx.drawImage(img, sx, sy, side, side, 0, 0, maxSize, maxSize);
 
             let dataUrl = canvas.toDataURL("image/jpeg", quality);
-            // Si aún supera ~180KB en caracteres Base64, reducir un poco más la resolución/calidad
             if (dataUrl.length > 180000) {
               const smallCanvas = document.createElement("canvas");
               smallCanvas.width = 360;
@@ -962,7 +928,6 @@
       });
     }
 
-    // Guarda la foto de un ejercicio para el perfil activo y la sincroniza con el otro
     export async function saveExercisePhoto(profileKey, currentProfile, exerciseKey, file) {
       const base64Photo = typeof file === "string" && file.startsWith("data:image/")
         ? file
@@ -975,7 +940,6 @@
       return nextPhotos;
     }
 
-    // Reinicia el historial de asistencias de la semana y suma +1 semana completada
     export async function resetWeekAndCountCompletion(profileKey, currentProfile) {
       const nextCompletedWeeks = (currentProfile.completedWeeks || 0) + 1;
       await syncProfilePatch(profileKey, {
@@ -987,7 +951,7 @@
     }
 
     // =========================================================================
-    // 1. RUTINA SEMANAL COMPLETA (EXACTA DEL PDF DE SANTI)
+    // 1. RUTINA SEMANAL COMPLETA
     // =========================================================================
     const ROUTINE_DAYS = [
       {
@@ -1631,7 +1595,7 @@
         state.pendingPhotos[mediaKey] = { file, previewUrl };
         renderWorkoutView();
         window.showToast("Vista previa lista · Confirma para fijar");
-      } catch (e) {
+      } catch (_) {
         window.showToast("No se pudo procesar la imagen");
       }
     }
@@ -1899,7 +1863,7 @@
     }
 
     // =========================================================================
-    // 8. RENDERIZADO DE UI (DRAG & DROP + CONFIRMACIÓN BLOQUEADA + DOMINGO)
+    // 8. RENDERIZADO DE UI
     // =========================================================================
     window.renderAll = function() {
       renderUserHeader();
@@ -2378,7 +2342,6 @@
     checkInitialProfileSession();
     window.renderAll();
 
-    // Toca el texto de estado para volver a probar la conexión con Firebase
     const syncLabelEl = document.getElementById("sync-label");
     if (syncLabelEl) {
       syncLabelEl.style.cursor = "pointer";
