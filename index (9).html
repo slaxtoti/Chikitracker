@@ -1,0 +1,2396 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ChikiTrack · Rutina Semanal Santi & Chikis</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografía Inter estilo Apple iOS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --accent: #30D158;
+      --accent-soft: rgba(48, 209, 88, 0.15);
+      --accent-border: rgba(48, 209, 88, 0.35);
+      --accent-glow: rgba(48, 209, 88, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #000000;
+      color: #F5F5F7;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .accent-bg { background-color: var(--accent); }
+    .accent-text { color: var(--accent); }
+    .accent-soft-bg { background-color: var(--accent-soft); }
+    .accent-border { border-color: var(--accent-border); }
+    .accent-shadow { box-shadow: 0 8px 24px -4px var(--accent-glow); }
+
+    .glass-card {
+      background: #1C1C1E;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-sub {
+      background: #2C2C2E;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Ocultar scrollbars en carrusel de pasos */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .animate-pulse-soft {
+      animation: pulseSoft 2s infinite ease-in-out;
+    }
+
+    /* Celebración semanal (domingo) */
+    .celebrate-glow {
+      position: absolute; inset: -40% -20% auto -20%; height: 70%;
+      background: radial-gradient(closest-side, var(--accent-glow), transparent);
+      opacity: 0.55; pointer-events: none;
+    }
+    @keyframes celebratePop {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .celebrate-pop { animation: celebratePop 320ms cubic-bezier(.2,.9,.3,1.2) both; }
+    .celebrate-burst { position: absolute; inset: 0; pointer-events: none; }
+    .celebrate-burst span {
+      position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px;
+      border-radius: 9999px; background: var(--accent); opacity: 0;
+      animation: celebrateBurst 900ms ease-out forwards;
+    }
+    .celebrate-burst span:nth-child(3n) { background: #FFFFFF; }
+    @keyframes celebrateBurst {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .celebrate-pop, .celebrate-burst span { animation: none; }
+    }
+
+    /* Dropzone activo */
+    .dropzone-active {
+      border-color: var(--accent) !important;
+      background-color: var(--accent-soft) !important;
+    }
+  </style>
+</head>
+<body class="bg-black text-[#F5F5F7] min-h-screen antialiased selection:bg-white/20">
+
+  <!-- Modal Inicial: Selector de Perfil (Vigencia 12 horas) -->
+  <div id="profile-gate-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-xl px-5" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="w-full max-w-sm glass-card rounded-3xl p-6 text-center space-y-6 celebrate-pop shadow-2xl">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-white">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="7.5" y1="12" x2="16.5" y2="12" />
+          <rect x="4.5" y="7" width="3" height="10" rx="1" />
+          <rect x="16.5" y="7" width="3" height="10" rx="1" />
+          <line x1="2.5" y1="10" x2="2.5" y2="14" />
+          <line x1="21.5" y1="10" x2="21.5" y2="14" />
+        </svg>
+      </div>
+
+      <div class="space-y-1.5">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-[#8E8E93]">ChikiTrack</span>
+        <h2 id="gate-title" class="text-2xl font-extrabold text-white tracking-tight">¿Quién entra hoy?</h2>
+        <p class="text-xs text-[#A1A1A6] leading-relaxed">Tu elección quedará activa durante las próximas <strong class="text-white">12 horas</strong>.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" onclick="window.confirmInitialProfile('Santi')"
+          class="group glass-sub hover:bg-[#30D158]/15 border border-white/10 hover:border-[#30D158]/50 rounded-3xl p-5 flex flex-col items-center justify-center gap-2.5 transition-all active:scale-95">
+          <div class="w-12 h-12 rounded-2xl bg-[#30D158] text-black font-extrabold text-lg flex items-center justify-center shadow-lg">S</div>
+          <span class="text-base font-extrabold text-white group-hover:text-[#30D158] transition">Santi</span>
+          <span class="text-[10px] font-semibold text-[#8E8E93]">Perfil Verde</span>
+        </button>
+
+        <button type="button" onclick="window.confirmInitialProfile('Chikis')"
+          class="group glass-sub hover:bg-[#FF453A]/15 border border-white/10 hover:border-[#FF453A]/50 rounded-3xl p-5 flex flex-col items-center justify-center gap-2.5 transition-all active:scale-95">
+          <div class="w-12 h-12 rounded-2xl bg-[#FF453A] text-white font-extrabold text-lg flex items-center justify-center shadow-lg">C</div>
+          <span class="text-base font-extrabold text-white group-hover:text-[#FF453A] transition">Chikis</span>
+          <span class="text-[10px] font-semibold text-[#8E8E93]">Perfil Rojo</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificación (Sin alert()) -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-2">
+    <div id="toast-box" class="bg-[#2C2C2E]/95 backdrop-blur-xl border border-white/15 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2">
+      <span id="toast-dot" class="w-2 h-2 rounded-full accent-bg"></span>
+      <span id="toast-msg">Listo</span>
+    </div>
+  </div>
+
+  <!-- Contenedor Principal -->
+  <div class="max-w-xl mx-auto px-4 pt-4 pb-32">
+
+    <!-- Header Minimalista con Ícono de Mancuerna/Pesa y Switcher Santi / Chikis -->
+    <header class="flex items-center justify-between gap-3 mb-4">
+      <div class="flex items-center gap-2.5">
+        <div id="brand-badge" class="w-10 h-10 rounded-2xl accent-bg flex items-center justify-center text-black shadow-lg transition-colors duration-300">
+          <!-- Ícono minimalista de mancuerna / pesa -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7.5" y1="12" x2="16.5" y2="12" />
+            <rect x="4.5" y="7" width="3" height="10" rx="1" />
+            <rect x="16.5" y="7" width="3" height="10" rx="1" />
+            <line x1="2.5" y1="10" x2="2.5" y2="14" />
+            <line x1="21.5" y1="10" x2="21.5" y2="14" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight text-white leading-none">ChikiTrack</h1>
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400" title="Estado de sincronización"></span>
+          </div>
+          <p id="sync-label" class="text-[11px] text-[#8E8E93] mt-0.5 font-medium">Sincronizando sala compartida...</p>
+        </div>
+      </div>
+
+      <!-- Switcher Dinámico Estilo iOS (Santi / Chikis) -->
+      <div class="bg-[#1C1C1E] p-1 rounded-full border border-white/10 flex items-center">
+        <button id="btn-user-santi" type="button" onclick="window.switchUser('Santi')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#30D158] text-black transition-all flex items-center gap-1.5">
+          <span>Santi</span>
+        </button>
+        <button id="btn-user-chikis" type="button" onclick="window.switchUser('Chikis')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#8E8E93] hover:text-white transition-all flex items-center gap-1.5">
+          <span>Chikis</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Selector Horizontal de los 7 Días de la Semana -->
+    <nav aria-label="Días de la semana" class="glass-card rounded-2xl p-1.5 mb-4">
+      <div id="day-pills" class="grid grid-cols-7 gap-1"></div>
+    </nav>
+
+    <!-- VISTA 1: RUTINA DIARIA INTERACTIVA -->
+    <main id="view-workout" class="space-y-4">
+      <!-- Cabecera del Día -->
+      <section class="glass-card rounded-3xl p-4 flex items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="day-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full accent-soft-bg accent-text border accent-border">Día 1</span>
+            <span id="session-clock-badge" class="text-[11px] text-[#8E8E93] font-medium">Inicio: --:--</span>
+          </div>
+          <h2 id="day-title" class="text-lg font-extrabold text-white mt-1 leading-tight">Lunes · Empuje A</h2>
+          <p id="day-subtitle" class="text-xs text-[#8E8E93]">Pecho, Hombros, Tríceps</p>
+        </div>
+
+        <div class="text-right shrink-0">
+          <div id="day-progress-text" class="text-sm font-extrabold accent-text">0 / 6</div>
+          <div class="text-[10px] text-[#8E8E93] uppercase tracking-wider font-semibold">Ejercicios</div>
+        </div>
+      </section>
+
+      <!-- Barra de Navegación Rápida Entre Ejercicios -->
+      <div id="exercise-dots-bar" class="flex items-center justify-between gap-2 px-1">
+        <button type="button" onclick="window.prevExercise()" class="w-9 h-9 rounded-full glass-card flex items-center justify-center text-white/80 hover:text-white active:scale-95 transition" title="Ejercicio anterior">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <div id="exercise-step-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1"></div>
+
+        <button type="button" onclick="window.nextExercise()" class="w-9 h-9 rounded-full glass-card flex items-center justify-center text-white/80 hover:text-white active:scale-95 transition" title="Siguiente ejercicio">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Contenedor Principal de la Tarjeta del Ejercicio Activo -->
+      <div id="exercise-stage"></div>
+    </main>
+
+    <!-- VISTA 2: PROGRESO & ASISTENCIA -->
+    <main id="view-progress" class="hidden space-y-4">
+      <!-- Comparativa Semanal Santi vs Chikis -->
+      <section class="glass-card rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-extrabold text-white">Constancia Semanal</h2>
+            <p class="text-xs text-[#8E8E93]">Sesiones completadas esta semana (Meta: 6 días)</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/5 text-white/80">Dúo Sync</span>
+        </div>
+
+        <div class="space-y-3">
+          <!-- Barra Santi -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-[#30D158]">Santi</span>
+              <span id="stat-santi-sessions" class="text-white">0 / 6 sesiones</span>
+            </div>
+            <div class="w-full h-2.5 bg-black rounded-full overflow-hidden border border-white/5">
+              <div id="bar-santi-sessions" class="h-full bg-[#30D158] rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Barra Chikis -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-[#FF453A]">Chikis</span>
+              <span id="stat-chikis-sessions" class="text-white">0 / 6 sesiones</span>
+            </div>
+            <div class="w-full h-2.5 bg-black rounded-full overflow-hidden border border-white/5">
+              <div id="bar-chikis-sessions" class="h-full bg-[#FF453A] rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Semanas Completadas -->
+      <section class="glass-card rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-extrabold text-white">Semanas completadas</h2>
+            <p class="text-xs text-[#8E8E93]">Se suman al pulsar "Reiniciar semana" el domingo</p>
+          </div>
+          <svg class="w-6 h-6 accent-text" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div id="weeks-card-santi" class="glass-sub rounded-2xl p-4 border">
+            <div class="text-xs font-bold text-[#30D158]">Santi</div>
+            <div class="flex items-baseline gap-1.5 mt-1">
+              <span id="stat-santi-weeks" class="text-3xl font-extrabold text-white tracking-tight">0</span>
+              <span id="stat-santi-weeks-label" class="text-[11px] text-[#8E8E93] font-semibold">semanas</span>
+            </div>
+          </div>
+          <div id="weeks-card-chikis" class="glass-sub rounded-2xl p-4 border">
+            <div class="text-xs font-bold text-[#FF453A]">Chikis</div>
+            <div class="flex items-baseline gap-1.5 mt-1">
+              <span id="stat-chikis-weeks" class="text-3xl font-extrabold text-white tracking-tight">0</span>
+              <span id="stat-chikis-weeks-label" class="text-[11px] text-[#8E8E93] font-semibold">semanas</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Evolución de Peso Corporal por Mes -->
+      <section class="glass-card rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-white">Evolución de Peso (<span id="weight-user-label" class="accent-text">Santi</span>)</h2>
+            <p class="text-xs text-[#8E8E93]">Registro mensual de control corporal</p>
+          </div>
+          <div id="latest-weight-badge" class="text-sm font-extrabold accent-text bg-black px-3 py-1 rounded-full border border-white/10">-- kg</div>
+        </div>
+
+        <!-- Formulario Rápido de Peso Corporal -->
+        <div class="flex items-center gap-2">
+          <input id="input-body-weight" type="number" step="0.1" min="30" max="250" placeholder="Ej: 74.5 kg"
+            class="flex-1 bg-black border border-white/10 rounded-2xl px-4 py-2.5 text-sm text-white placeholder-[#8E8E93] focus:outline-none focus:border-white/30" />
+          <button type="button" onclick="window.logBodyWeight()"
+            class="accent-bg text-black font-bold text-xs px-4 py-3 rounded-2xl active:scale-95 transition shrink-0">
+            Registrar peso
+          </button>
+        </div>
+
+        <!-- Gráfica SVG Limpia -->
+        <div id="weight-chart-box" class="bg-black/70 rounded-2xl p-3 border border-white/5 min-h-[140px] flex items-center justify-center"></div>
+      </section>
+
+      <!-- Historial Automático de Asistencias -->
+      <section class="glass-card rounded-3xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-extrabold text-white">Historial de Asistencias</h2>
+            <p class="text-xs text-[#8E8E93]">Se registra automáticamente al finalizar tu rutina</p>
+          </div>
+          <span id="total-attendance-count" class="text-xs font-bold accent-text accent-soft-bg px-2.5 py-1 rounded-full">0 registros</span>
+        </div>
+
+        <div id="attendance-list" class="space-y-2.5"></div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- Celebración: Semana completada -->
+  <div id="week-celebration" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm px-5" role="dialog" aria-modal="true" aria-labelledby="celebration-title" onclick="if (event.target === this) window.closeWeekCelebration()">
+    <div class="relative w-full max-w-sm glass-card rounded-3xl p-6 text-center space-y-4 celebrate-pop">
+      <div class="relative w-24 h-24 mx-auto">
+        <div id="celebration-burst" class="celebrate-burst" aria-hidden="true"></div>
+        <div class="relative w-24 h-24 rounded-full accent-bg text-black flex flex-col items-center justify-center shadow-lg">
+          <span id="celebration-count" class="text-4xl font-extrabold leading-none">1</span>
+        </div>
+      </div>
+      <div class="space-y-1.5">
+        <h3 id="celebration-title" class="text-xl font-extrabold text-white tracking-tight">¡Semana completada!</h3>
+        <p class="text-sm font-bold accent-text"><span id="celebration-count-label">semanas completadas</span></p>
+        <p class="text-sm text-[#A1A1A6] leading-relaxed">Constancia sumada. Las asistencias se limpiaron para empezar la nueva semana de cero; tu historial de peso sigue intacto.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" onclick="window.goToProgressFromCelebration()" class="py-3 rounded-2xl text-sm font-bold bg-white/10 text-white hover:bg-white/15 active:scale-95 transition">Ver progreso</button>
+        <button id="celebration-close" type="button" onclick="window.closeWeekCelebration()" class="py-3 rounded-2xl text-sm font-extrabold accent-bg text-black active:scale-95 transition">¡Vamos!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Island: Temporizador de Descanso Flotante -->
+  <div id="rest-island" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 hidden w-[94%] max-w-md">
+    <div class="bg-[#1C1C1E]/95 backdrop-blur-xl border border-white/15 rounded-3xl px-4 py-3 shadow-2xl space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div id="rest-pulse-dot" class="w-2.5 h-2.5 rounded-full accent-bg animate-ping"></div>
+          <div>
+            <div id="rest-status-label" class="text-[10px] uppercase tracking-wider text-[#8E8E93] font-semibold">Descanso activo</div>
+            <div id="rest-timer-display" class="text-lg font-extrabold text-white tabular-nums leading-none">01:30</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button id="btn-rest-toggle" type="button" onclick="window.togglePauseRestTimer()" class="px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-white/10 text-white hover:bg-white/20">Pausa</button>
+          <button type="button" onclick="window.addRestSeconds(15)" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold accent-soft-bg accent-text">+15s</button>
+          <button type="button" onclick="window.stopRestTimer()" class="px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-white/10 text-white hover:bg-white/20">Saltar</button>
+        </div>
+      </div>
+
+      <!-- Ajustes rápidos de duración (60s, 90s, 120s, 180s) -->
+      <div class="grid grid-cols-4 gap-1.5 pt-1 border-t border-white/10">
+        <button type="button" onclick="window.startRestTimer(60)" class="py-1 rounded-xl text-[10px] font-bold bg-black/60 text-[#8E8E93] hover:text-white">60s</button>
+        <button type="button" onclick="window.startRestTimer(90)" class="py-1 rounded-xl text-[10px] font-bold bg-black/60 text-[#8E8E93] hover:text-white">90s</button>
+        <button type="button" onclick="window.startRestTimer(120)" class="py-1 rounded-xl text-[10px] font-bold bg-black/60 text-[#8E8E93] hover:text-white">120s</button>
+        <button type="button" onclick="window.startRestTimer(180)" class="py-1 rounded-xl text-[10px] font-bold bg-black/60 text-[#8E8E93] hover:text-white">180s</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navegación Inferior Estilo iOS Tab Bar -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-[#1C1C1E]/90 backdrop-blur-xl border-t border-white/10">
+    <div class="max-w-xl mx-auto grid grid-cols-2 h-16">
+      <button id="tab-workout" type="button" onclick="window.switchTab('workout')"
+        class="flex flex-col items-center justify-center gap-1 accent-text transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+        </svg>
+        <span class="text-[11px] font-bold">Rutina</span>
+      </button>
+
+      <button id="tab-progress" type="button" onclick="window.switchTab('progress')"
+        class="flex flex-col items-center justify-center gap-1 text-[#8E8E93] transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <span class="text-[11px] font-bold">Progreso & Asistencia</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- MÓDULO FIREBASE COMPARTIDO + LÓGICA DE CHIKITRACK                       -->
+  <!-- ======================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      initializeFirestore,
+      persistentLocalCache,
+      persistentMultipleTabManager,
+      collection,
+      doc,
+      setDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // 1. Reemplaza estos valores con los de tu proyecto en Firebase Console
+    const firebaseConfig = {
+      apiKey: "AIzaSyBBj7NEqGvgZr4BB860LT9Ym7g8Lddzovw",
+      authDomain: "chikitracker-f31a9.firebaseapp.com",
+      projectId: "chikitracker-f31a9",
+      storageBucket: "chikitracker-f31a9.firebasestorage.app",
+      messagingSenderId: "830265136808",
+      appId: "1:830265136808:web:9ee9d121bf075d3092d49d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+
+    // Caché persistente multiventana para lecturas/escrituras instantáneas y resilientes
+    let db;
+    try {
+      db = initializeFirestore(app, {
+        experimentalAutoDetectLongPolling: true,
+        localCache: persistentLocalCache({
+          tabManager: persistentMultipleTabManager()
+        })
+      });
+    } catch (_) {
+      db = initializeFirestore(app, {
+        experimentalAutoDetectLongPolling: true,
+        localCache: persistentLocalCache()
+      });
+    }
+
+    // Colección compartida en Firestore para la sala de Santi y Chikis
+    const ROOM_ID = "chikitrack_santi_chikis_v1";
+    const roomRef = doc(db, "gym_rooms", ROOM_ID);
+    const photosDocRef = doc(db, "gym_rooms", `${ROOM_ID}_photos`); // formato viejo (solo lectura, compatibilidad)
+
+    // Fotos: UN documento por foto (cada uno muy por debajo del límite de 1 MB de Firestore)
+    const photosColRef = collection(db, "gym_rooms", ROOM_ID, "photos");
+    function photoDocId(profileKey, exerciseKey) {
+      return `${profileKey}--${encodeURIComponent(exerciseKey)}`;
+    }
+    function writePhotoDoc(profileKey, exerciseKey, dataUrl) {
+      return setDoc(doc(photosColRef, photoDocId(profileKey, exerciseKey)), {
+        profileKey,
+        exerciseKey,
+        data: dataUrl,
+        updatedAt: serverTimestamp()
+      });
+    }
+
+    // Estructura base compartida entre ambos perfiles
+    const DEFAULT_SHARED_STATE = {
+      profiles: {
+        santi: {
+          name: "Santi",
+          accent: "#30D158",
+          completedWeeks: 0,
+          attendance: [],
+          monthlyWeights: [],
+          exercisePhotos: {},
+          completedSets: {}
+        },
+        chikis: {
+          name: "Chikis",
+          accent: "#FF453A",
+          completedWeeks: 0,
+          attendance: [],
+          monthlyWeights: [],
+          exercisePhotos: {},
+          completedSets: {}
+        }
+      },
+      updatedAt: null
+    };
+
+    const LOCAL_BACKUP_KEY = `chikitrack_backup_${ROOM_ID}`;
+    const LOCAL_PHOTOS_KEY = `chikitrack_photos_${ROOM_ID}`;
+    const PENDING_QUEUE_KEY = `chikitrack_pending_queue_${ROOM_ID}`;
+
+    function hasValidFirebaseConfig() {
+      return Boolean(
+        firebaseConfig &&
+        typeof firebaseConfig.projectId === "string" &&
+        firebaseConfig.projectId.trim() !== "" &&
+        !firebaseConfig.projectId.startsWith("TU_") &&
+        typeof firebaseConfig.apiKey === "string" &&
+        firebaseConfig.apiKey.trim() !== "" &&
+        !firebaseConfig.apiKey.startsWith("TU_")
+      );
+    }
+
+    function readLocalBackup() {
+      try {
+        const raw = localStorage.getItem(LOCAL_BACKUP_KEY);
+        if (!raw) return structuredClone(DEFAULT_SHARED_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          profiles: {
+            santi: { ...DEFAULT_SHARED_STATE.profiles.santi, ...(parsed.profiles?.santi || {}) },
+            chikis: { ...DEFAULT_SHARED_STATE.profiles.chikis, ...(parsed.profiles?.chikis || {}) }
+          }
+        };
+      } catch (_) {
+        return structuredClone(DEFAULT_SHARED_STATE);
+      }
+    }
+
+    function readLocalPhotos() {
+      try {
+        const raw = localStorage.getItem(LOCAL_PHOTOS_KEY);
+        if (!raw) return { santi: {}, chikis: {} };
+        const parsed = JSON.parse(raw);
+        return {
+          santi: parsed.santi && typeof parsed.santi === "object" ? parsed.santi : {},
+          chikis: parsed.chikis && typeof parsed.chikis === "object" ? parsed.chikis : {}
+        };
+      } catch (_) {
+        return { santi: {}, chikis: {} };
+      }
+    }
+
+    function writeLocalPhotos(photosObj) {
+      try {
+        localStorage.setItem(LOCAL_PHOTOS_KEY, JSON.stringify({
+          santi: photosObj.santi || {},
+          chikis: photosObj.chikis || {}
+        }));
+      } catch (_) {}
+    }
+
+    function mergePhotosIntoState(baseState, photosObj) {
+      return {
+        profiles: {
+          santi: {
+            ...baseState.profiles.santi,
+            exercisePhotos: {
+              ...(baseState.profiles.santi?.exercisePhotos || {}),
+              ...(photosObj.santi || {})
+            }
+          },
+          chikis: {
+            ...baseState.profiles.chikis,
+            exercisePhotos: {
+              ...(baseState.profiles.chikis?.exercisePhotos || {}),
+              ...(photosObj.chikis || {})
+            }
+          }
+        }
+      };
+    }
+
+    function writeLocalBackup(fullState) {
+      try {
+        const lightState = {
+          profiles: {
+            santi: { ...fullState.profiles.santi, exercisePhotos: {} },
+            chikis: { ...fullState.profiles.chikis, exercisePhotos: {} }
+          }
+        };
+        localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(lightState));
+        writeLocalPhotos({
+          santi: fullState.profiles.santi?.exercisePhotos || {},
+          chikis: fullState.profiles.chikis?.exercisePhotos || {}
+        });
+      } catch (_) {}
+    }
+
+    // Cola de reintentos automáticos en caso de caída temporal de red
+    function readRetryQueue() {
+      try {
+        return JSON.parse(localStorage.getItem(PENDING_QUEUE_KEY) || "[]");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function writeRetryQueue(q) {
+      try {
+        localStorage.setItem(PENDING_QUEUE_KEY, JSON.stringify(q));
+      } catch (_) {}
+    }
+
+    function enqueueSyncTask(task) {
+      const q = readRetryQueue();
+      const filtered = q.filter(item => !(item.kind === task.kind && item.profileKey === task.profileKey && item.exerciseKey === task.exerciseKey));
+      filtered.push({ ...task, queuedAt: Date.now() });
+      writeRetryQueue(filtered);
+    }
+
+    let isFlushingQueue = false;
+    async function flushRetryQueue() {
+      if (isFlushingQueue || !hasValidFirebaseConfig()) return;
+      const q = readRetryQueue();
+      if (!q.length) return;
+      isFlushingQueue = true;
+      const remaining = [];
+
+      for (const task of q) {
+        try {
+          if (task.kind === "profile") {
+            await setDoc(
+              roomRef,
+              {
+                profiles: { [task.profileKey]: task.payload },
+                updatedAt: serverTimestamp()
+              },
+              { merge: true }
+            );
+          } else if (task.kind === "photo") {
+            await writePhotoDoc(task.profileKey, task.exerciseKey, task.payload);
+          } else if (task.kind === "photos") {
+            // Cola de la versión anterior: reparte cada foto en su propio documento
+            for (const [k, v] of Object.entries(task.payload || {})) {
+              await writePhotoDoc(task.profileKey, k, v);
+            }
+          }
+        } catch (err) {
+          remaining.push(task);
+        }
+      }
+
+      writeRetryQueue(remaining);
+      isFlushingQueue = false;
+    }
+
+    window.addEventListener("online", () => {
+      flushRetryQueue();
+      updateSyncIndicator("syncing", "Reconectando con la nube...");
+    });
+
+    function updateSyncIndicator(status, text) {
+      const dot = document.getElementById("sync-dot");
+      const lbl = document.getElementById("sync-label");
+      if (dot) {
+        if (status === "online") dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        else if (status === "syncing") dot.className = "w-2 h-2 rounded-full bg-sky-400 animate-pulse";
+        else dot.className = "w-2 h-2 rounded-full bg-amber-400";
+      }
+      if (lbl && text) lbl.textContent = text;
+    }
+
+    // Guarda o mezcla cambios del perfil activo en la nube (separando fotos en su propio documento para máxima velocidad)
+    export async function syncProfilePatch(profileKey, patchData) {
+      const currentBackup = readLocalBackup();
+      const currentPhotos = readLocalPhotos();
+      const currentMerged = mergePhotosIntoState(currentBackup, currentPhotos);
+
+      const hasPhotosPatch = Object.prototype.hasOwnProperty.call(patchData, "exercisePhotos");
+      const nextPhotosForProfile = hasPhotosPatch
+        ? { ...(currentPhotos[profileKey] || {}), ...(patchData.exercisePhotos || {}) }
+        : { ...(currentPhotos[profileKey] || {}) };
+
+      const cleanPatch = { ...patchData };
+      delete cleanPatch.exercisePhotos;
+
+      const updatedProfile = {
+        ...currentMerged.profiles[profileKey],
+        ...cleanPatch,
+        exercisePhotos: nextPhotosForProfile
+      };
+
+      const nextState = {
+        profiles: {
+          ...currentMerged.profiles,
+          [profileKey]: updatedProfile
+        }
+      };
+
+      // Guardado local inmediato (0ms)
+      writeLocalBackup(nextState);
+
+      if (!hasValidFirebaseConfig()) {
+        updateSyncIndicator("local", "Configura firebaseConfig para nube real");
+        return;
+      }
+
+      updateSyncIndicator("syncing", "Guardando en la nube...");
+
+      const profileDocPayload = { ...updatedProfile };
+      delete profileDocPayload.exercisePhotos;
+
+      const writes = [
+        setDoc(
+          roomRef,
+          {
+            profiles: { [profileKey]: profileDocPayload },
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        ).catch((err) => {
+          enqueueSyncTask({ kind: "profile", profileKey, payload: profileDocPayload });
+          throw err;
+        })
+      ];
+
+      if (hasPhotosPatch) {
+        const prevPhotos = currentPhotos[profileKey] || {};
+        const incoming = patchData.exercisePhotos || {};
+        Object.keys(incoming).forEach((exerciseKey) => {
+          const dataUrl = incoming[exerciseKey];
+          if (typeof dataUrl !== "string" || dataUrl === prevPhotos[exerciseKey]) return;
+          writes.push(
+            writePhotoDoc(profileKey, exerciseKey, dataUrl).catch((err) => {
+              enqueueSyncTask({ kind: "photo", profileKey, exerciseKey, payload: dataUrl });
+              throw err;
+            })
+          );
+        });
+      }
+
+      try {
+        await Promise.all(writes);
+        updateSyncIndicator("online", "Sincronizado en tiempo real");
+        flushRetryQueue();
+      } catch (err) {
+        console.warn("Error sincronizando con Firestore, guardado en cola local:", err);
+        updateSyncIndicator("local", "Guardado local · Reintentando nube");
+      }
+    }
+
+    // Diagnóstico: escribe un documento de prueba y muestra el error REAL de Firebase en el indicador
+    const DIAG_HINTS = {
+      "permission-denied": "Reglas de Firestore bloquean la escritura",
+      "not-found": "La base de datos Firestore no existe (créala en la consola)",
+      "unavailable": "Sin conexión con Firebase (red/bloqueador)",
+      "timeout": "Firebase no responde: ¿creaste Firestore Standard y publicaste reglas?",
+      "failed-precondition": "Firestore no está listo (revisa que sea Standard)",
+      "invalid-argument": "Configuración inválida (revisa apiKey/projectId)",
+      "unauthenticated": "apiKey inválida o restringida"
+    };
+    let diagRunning = false;
+    async function runCloudDiagnostic() {
+      if (diagRunning || !hasValidFirebaseConfig()) return;
+      diagRunning = true;
+      updateSyncIndicator("syncing", "Probando conexión con Firebase...");
+      try {
+        await Promise.race([
+          setDoc(doc(db, "gym_rooms", `${ROOM_ID}_diag`), { ping: serverTimestamp() }),
+          new Promise((_, reject) => setTimeout(() => reject({ code: "timeout" }), 10000))
+        ]);
+        updateSyncIndicator("online", "Nube OK · guardando en Firebase");
+      } catch (err) {
+        const code = (err && err.code) || "desconocido";
+        console.error("Diagnóstico Firebase falló:", err);
+        updateSyncIndicator("local", `${DIAG_HINTS[code] || "Error de Firebase"} [${code}]`);
+      } finally {
+        diagRunning = false;
+      }
+    }
+    window.runCloudDiagnostic = runCloudDiagnostic;
+
+    // Escucha en tiempo real tanto el estado de rutina/asistencia/peso como el documento dedicado de fotos
+    export function subscribeToSharedState(onDataUpdate) {
+      const initialMerged = mergePhotosIntoState(readLocalBackup(), readLocalPhotos());
+      onDataUpdate(initialMerged);
+
+      if (!hasValidFirebaseConfig()) {
+        updateSyncIndicator("local", "Configura firebaseConfig para nube real");
+        return () => {};
+      }
+
+      flushRetryQueue();
+      runCloudDiagnostic();
+
+      let latestRoomProfiles = {
+        santi: { ...DEFAULT_SHARED_STATE.profiles.santi, ...initialMerged.profiles.santi, exercisePhotos: {} },
+        chikis: { ...DEFAULT_SHARED_STATE.profiles.chikis, ...initialMerged.profiles.chikis, exercisePhotos: {} }
+      };
+      let latestPhotosMap = readLocalPhotos();
+
+      const emitCombined = () => {
+        const combined = {
+          profiles: {
+            santi: {
+              ...DEFAULT_SHARED_STATE.profiles.santi,
+              ...latestRoomProfiles.santi,
+              exercisePhotos: {
+                ...(latestRoomProfiles.santi?.exercisePhotos || {}),
+                ...(latestPhotosMap.santi || {})
+              }
+            },
+            chikis: {
+              ...DEFAULT_SHARED_STATE.profiles.chikis,
+              ...latestRoomProfiles.chikis,
+              exercisePhotos: {
+                ...(latestRoomProfiles.chikis?.exercisePhotos || {}),
+                ...(latestPhotosMap.chikis || {})
+              }
+            }
+          }
+        };
+        writeLocalBackup(combined);
+        onDataUpdate(combined);
+      };
+
+      const unsubRoom = onSnapshot(
+        roomRef,
+        { includeMetadataChanges: true },
+        (snapshot) => {
+          if (snapshot.exists()) {
+            const cloudData = snapshot.data();
+            latestRoomProfiles = {
+              santi: { ...DEFAULT_SHARED_STATE.profiles.santi, ...(cloudData.profiles?.santi || {}) },
+              chikis: { ...DEFAULT_SHARED_STATE.profiles.chikis, ...(cloudData.profiles?.chikis || {}) }
+            };
+            // Compatibilidad si antes guardaban exercisePhotos dentro de roomRef
+            if (latestRoomProfiles.santi.exercisePhotos && Object.keys(latestRoomProfiles.santi.exercisePhotos).length) {
+              latestPhotosMap.santi = { ...latestRoomProfiles.santi.exercisePhotos, ...(latestPhotosMap.santi || {}) };
+            }
+            if (latestRoomProfiles.chikis.exercisePhotos && Object.keys(latestRoomProfiles.chikis.exercisePhotos).length) {
+              latestPhotosMap.chikis = { ...latestRoomProfiles.chikis.exercisePhotos, ...(latestPhotosMap.chikis || {}) };
+            }
+            emitCombined();
+          } else {
+            setDoc(roomRef, {
+              profiles: {
+                santi: { ...DEFAULT_SHARED_STATE.profiles.santi, exercisePhotos: {} },
+                chikis: { ...DEFAULT_SHARED_STATE.profiles.chikis, exercisePhotos: {} }
+              },
+              updatedAt: serverTimestamp()
+            }).catch(() => {});
+          }
+
+          if (snapshot.metadata.hasPendingWrites) {
+            updateSyncIndicator("syncing", "Subiendo cambios a la nube...");
+          } else if (!snapshot.metadata.fromCache) {
+            updateSyncIndicator("online", "Nube compartida Santi & Chikis");
+          }
+        },
+        (err) => {
+          console.warn("Firestore room listener warning:", err);
+          const code = (err && err.code) || "desconocido";
+          updateSyncIndicator("local", `${DIAG_HINTS[code] || "Modo local respaldado"} [${code}]`);
+        }
+      );
+
+      const unsubPhotos = onSnapshot(
+        photosDocRef,
+        { includeMetadataChanges: true },
+        (snapshot) => {
+          if (snapshot.exists()) {
+            const pData = snapshot.data().photos || {};
+            latestPhotosMap = {
+              santi: { ...(latestPhotosMap.santi || {}), ...(pData.santi || {}) },
+              chikis: { ...(latestPhotosMap.chikis || {}), ...(pData.chikis || {}) }
+            };
+            emitCombined();
+          }
+        },
+        (err) => {
+          console.warn("Firestore photos listener warning:", err);
+        }
+      );
+
+      // Fotos nuevas: una por documento en gym_rooms/{sala}/photos
+      let photosMigrated = false;
+      const unsubPhotoDocs = onSnapshot(
+        photosColRef,
+        { includeMetadataChanges: true },
+        (snapshot) => {
+          const cloudIds = new Set();
+          snapshot.forEach((d) => {
+            const v = d.data();
+            if (v && v.profileKey && v.exerciseKey && typeof v.data === "string") {
+              latestPhotosMap[v.profileKey] = { ...(latestPhotosMap[v.profileKey] || {}), [v.exerciseKey]: v.data };
+              cloudIds.add(d.id);
+            }
+          });
+          emitCombined();
+
+          // Una sola vez: sube a la nube las fotos que solo existen en este dispositivo
+          if (!photosMigrated && !snapshot.metadata.fromCache) {
+            photosMigrated = true;
+            ["santi", "chikis"].forEach((pk) => {
+              Object.entries(latestPhotosMap[pk] || {}).forEach(([exerciseKey, dataUrl]) => {
+                if (cloudIds.has(photoDocId(pk, exerciseKey))) return;
+                if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:image/")) return;
+                writePhotoDoc(pk, exerciseKey, dataUrl).catch(() => {
+                  enqueueSyncTask({ kind: "photo", profileKey: pk, exerciseKey, payload: dataUrl });
+                });
+              });
+            });
+          }
+        },
+        (err) => {
+          console.warn("Firestore photo docs listener warning:", err);
+        }
+      );
+
+      return () => {
+        try { unsubRoom(); } catch (_) {}
+        try { unsubPhotos(); } catch (_) {}
+        try { unsubPhotoDocs(); } catch (_) {}
+      };
+    }
+
+    // Registra asistencia automática al terminar una sesión
+    export async function logWorkoutAttendance(profileKey, currentProfile, dayLabel, extraMeta = {}) {
+      const now = new Date();
+      const newEntry = {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        date: now.toLocaleDateString("es-CO", { day: "2-digit", month: "short", year: "numeric" }),
+        time: now.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" }),
+        dayLabel,
+        status: "Asistido",
+        ...extraMeta
+      };
+
+      const nextAttendance = [newEntry, ...(currentProfile.attendance || [])];
+      await syncProfilePatch(profileKey, { attendance: nextAttendance });
+      return nextAttendance;
+    }
+
+    // Convierte una imagen a formato cuadrado liviano y comprimido (~480px, JPEG 0.72) para sincronización rápida en Firestore
+    export function fileToSquareBase64(file, maxSize = 480, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = maxSize;
+            canvas.height = maxSize;
+            const ctx = canvas.getContext("2d");
+
+            ctx.fillStyle = "#000000";
+            ctx.fillRect(0, 0, maxSize, maxSize);
+
+            const side = Math.min(img.width, img.height);
+            const sx = (img.width - side) / 2;
+            const sy = (img.height - side) / 2;
+            ctx.drawImage(img, sx, sy, side, side, 0, 0, maxSize, maxSize);
+
+            let dataUrl = canvas.toDataURL("image/jpeg", quality);
+            // Si aún supera ~180KB en caracteres Base64, reducir un poco más la resolución/calidad
+            if (dataUrl.length > 180000) {
+              const smallCanvas = document.createElement("canvas");
+              smallCanvas.width = 360;
+              smallCanvas.height = 360;
+              const sctx = smallCanvas.getContext("2d");
+              sctx.drawImage(canvas, 0, 0, 360, 360);
+              dataUrl = smallCanvas.toDataURL("image/jpeg", 0.65);
+            }
+
+            resolve(dataUrl);
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Guarda la foto de un ejercicio para el perfil activo y la sincroniza con el otro
+    export async function saveExercisePhoto(profileKey, currentProfile, exerciseKey, file) {
+      const base64Photo = typeof file === "string" && file.startsWith("data:image/")
+        ? file
+        : await fileToSquareBase64(file);
+      const nextPhotos = {
+        ...(currentProfile.exercisePhotos || {}),
+        [exerciseKey]: base64Photo
+      };
+      await syncProfilePatch(profileKey, { exercisePhotos: nextPhotos });
+      return nextPhotos;
+    }
+
+    // Reinicia el historial de asistencias de la semana y suma +1 semana completada
+    export async function resetWeekAndCountCompletion(profileKey, currentProfile) {
+      const nextCompletedWeeks = (currentProfile.completedWeeks || 0) + 1;
+      await syncProfilePatch(profileKey, {
+        completedWeeks: nextCompletedWeeks,
+        attendance: [],
+        completedSets: {}
+      });
+      return nextCompletedWeeks;
+    }
+
+    // =========================================================================
+    // 1. RUTINA SEMANAL COMPLETA (EXACTA DEL PDF DE SANTI)
+    // =========================================================================
+    const ROUTINE_DAYS = [
+      {
+        id: "lunes",
+        short: "Lun",
+        dayNumber: "Día 1",
+        name: "Lunes · Empuje A",
+        muscles: "Pecho, Hombros, Tríceps",
+        isRest: false,
+        exercises: [
+          {
+            id: "l1_press_inclinado",
+            name: "Press de Banca Inclinado con Mancuernas",
+            sets: 4,
+            repsText: "4 series de 8-12 repeticiones",
+            focus: "Pecho Superior",
+            isCompound: true,
+            note: "Enfoque en la parte superior del pecho. Banco inclinado a 30°–45°, controlando la bajada.",
+            youtubeQuery: "Press de banca inclinado con mancuernas tecnica correcta"
+          },
+          {
+            id: "l1_press_militar",
+            name: "Press Militar",
+            sets: 4,
+            repsText: "4 series de 8-10 repeticiones",
+            focus: "Deltoides Anterior",
+            isCompound: true,
+            note: "Mantén el abdomen firme y empuja verticalmente sin arquear en exceso la espalda baja.",
+            variants: [
+              { label: "Con Barra" },
+              { label: "Con Mancuernas" }
+            ],
+            youtubeQuery: "Press militar con barra y mancuernas tecnica"
+          },
+          {
+            id: "l1_aperturas",
+            name: "Aperturas",
+            sets: 3,
+            repsText: "3 series de 12-15 repeticiones",
+            focus: "Pectoral Mayor",
+            isCompound: false,
+            note: "Aísla el pectoral manteniendo una ligera flexión fija en los codos durante todo el recorrido.",
+            variants: [
+              { label: "En Polea" },
+              { label: "En Banco Inclinado" },
+              { label: "En Máquina (Peck Deck)" }
+            ],
+            youtubeQuery: "Aperturas en polea banco inclinado peck deck"
+          },
+          {
+            id: "l1_elevaciones_laterales",
+            name: "Elevaciones Laterales con Mancuernas",
+            sets: 5,
+            repsText: "5 series de 12-15 repeticiones",
+            focus: "Deltoides Lateral",
+            isCompound: false,
+            note: "Énfasis en la anchura de hombros. Sube hasta la línea del hombro liderando con los codos.",
+            youtubeQuery: "Elevaciones laterales con mancuernas tecnica"
+          },
+          {
+            id: "l1_extension_triceps_polea",
+            name: "Extensión de Tríceps en Polea Alta",
+            sets: 4,
+            repsText: "4 series de 10-12 repeticiones",
+            focus: "Tríceps Braquial",
+            isCompound: false,
+            note: "Codos pegados al torso, extiende completamente abajo apretando el tríceps 1 segundo.",
+            youtubeQuery: "Extension de triceps en polea alta"
+          },
+          {
+            id: "l1_press_frances",
+            name: "Press Francés",
+            sets: 3,
+            repsText: "3 series de 10-12 repeticiones",
+            focus: "Cabeza Larga Tríceps",
+            isCompound: false,
+            note: "Lleva la barra hacia la frente o ligeramente detrás de la cabeza manteniendo los brazos estables.",
+            youtubeQuery: "Press frances con barra Z tecnica"
+          }
+        ]
+      },
+      {
+        id: "martes",
+        short: "Mar",
+        dayNumber: "Día 2",
+        name: "Martes · Tirón A",
+        muscles: "Espalda, Bíceps, Deltoides Posteriores",
+        isRest: false,
+        exercises: [
+          {
+            id: "m2_jalon_pecho",
+            name: "Jalón al Pecho en Polea",
+            sets: 4,
+            repsText: "4 series de 8-12 repeticiones",
+            focus: "Dorsal Ancho",
+            isCompound: true,
+            note: "Inicia el movimiento deprimiendo escápulas y lleva la barra hacia la parte alta del pecho.",
+            youtubeQuery: "Jalon al pecho en polea tecnica correcta"
+          },
+          {
+            id: "m2_remo",
+            name: "Remo",
+            sets: 4,
+            repsText: "4 series de 8-10 repeticiones",
+            focus: "Espalda Media y Dorsal",
+            isCompound: true,
+            note: "Espalda neutra y firme; lleva la carga hacia la cadera para máxima activación dorsal.",
+            variants: [
+              { label: "Remo con Barra" },
+              { label: "Remo Unilateral con Mancuerna" }
+            ],
+            youtubeQuery: "Remo con barra y remo unilateral mancuerna"
+          },
+          {
+            id: "m2_pullover",
+            name: "Pull-over en Polea Alta",
+            sets: 3,
+            repsText: "3 series de 12-15 repeticiones",
+            focus: "Dorsales y Serrato",
+            isCompound: false,
+            note: "Brazos casi extendidos, lleva la barra hasta los muslos sintiendo el estiramiento dorsal arriba.",
+            youtubeQuery: "Pullover en polea alta espalda"
+          },
+          {
+            id: "m2_face_pulls",
+            name: "Face Pulls",
+            sets: 4,
+            repsText: "4 series de 12-15 repeticiones",
+            focus: "Deltoides Posterior",
+            isCompound: false,
+            note: "Tira de la cuerda hacia la frente separando las manos y rotando externamente los hombros.",
+            youtubeQuery: "Face pull en polea tecnica"
+          },
+          {
+            id: "m2_curl_barra_z",
+            name: "Curl de Bíceps con Barra Z",
+            sets: 4,
+            repsText: "4 series de 10-12 repeticiones",
+            focus: "Bíceps Braquial",
+            isCompound: false,
+            note: "Evita balancear el torso; sube con potencia y desciende en 2-3 segundos controlados.",
+            youtubeQuery: "Curl de biceps con barra Z"
+          },
+          {
+            id: "m2_curl_martillo",
+            name: "Curl Martillo",
+            sets: 3,
+            repsText: "3 series de 10-12 repeticiones",
+            focus: "Braquial y Antebrazo",
+            isCompound: false,
+            note: "Agarre neutro (palmas enfrentadas) alternando o simultáneo sin impulsar con los hombros.",
+            youtubeQuery: "Curl martillo con mancuernas"
+          }
+        ]
+      },
+      {
+        id: "miercoles",
+        short: "Mié",
+        dayNumber: "Día 3",
+        name: "Miércoles · Pierna A",
+        muscles: "Cuádriceps, Isquiotibiales, Gemelos",
+        isRest: false,
+        exercises: [
+          {
+            id: "m3_prensa_piernas",
+            name: "Prensa de Piernas",
+            sets: 4,
+            repsText: "4 series de 10-12 repeticiones",
+            focus: "Cuádriceps y Glúteos",
+            isCompound: true,
+            note: "Baja profundo sin despegar la zona lumbar del respaldo y empuja con toda la planta del pie.",
+            youtubeQuery: "Prensa de piernas tecnica correcta"
+          },
+          {
+            id: "m3_hip_thrust",
+            name: "Empuje de Cadera (Hip Thrust)",
+            sets: 4,
+            repsText: "4 series de 8-12 repeticiones",
+            focus: "Glúteo Mayor",
+            isCompound: true,
+            note: "Apoya las escápulas en el banco, barbilla al pecho y bloquea arriba apretando glúteos.",
+            youtubeQuery: "Hip thrust con barra tecnica"
+          },
+          {
+            id: "m3_extension_cuadriceps",
+            name: "Extensión de Cuádriceps",
+            sets: 4,
+            repsText: "4 series de 12-15 repeticiones",
+            focus: "Cuádriceps",
+            isCompound: false,
+            note: "Extiende por completo las rodillas y haz una pausa breve arriba antes de bajar controlado.",
+            youtubeQuery: "Extension de cuadriceps en maquina"
+          },
+          {
+            id: "m3_curl_femoral",
+            name: "Curl Femoral Tumbado",
+            sets: 4,
+            repsText: "4 series de 10-12 repeticiones",
+            focus: "Isquiotibiales",
+            isCompound: false,
+            note: "Mantén la cadera pegada al banco mientras llevas los talones hacia los glúteos.",
+            youtubeQuery: "Curl femoral tumbado en maquina"
+          },
+          {
+            id: "m3_gemelos_maquina",
+            name: "Elevación de Gemelos en Máquina",
+            sets: 5,
+            repsText: "5 series de 15-20 repeticiones",
+            focus: "Gastrocnemio",
+            isCompound: false,
+            note: "Rango completo: estira bien los talones abajo y sube al máximo sobre la punta de los pies.",
+            youtubeQuery: "Elevacion de gemelos de pie en maquina"
+          }
+        ]
+      },
+      {
+        id: "jueves",
+        short: "Jue",
+        dayNumber: "Día 4",
+        name: "Jueves · Empuje B",
+        muscles: "Pecho, Hombros, Tríceps",
+        isRest: false,
+        exercises: [
+          {
+            id: "j4_press_plano",
+            name: "Press de Banca Plano",
+            sets: 4,
+            repsText: "4 series de 8-10 repeticiones",
+            focus: "Pectoral Completo",
+            isCompound: true,
+            note: "Retracción escapular firme, pies bien apoyados y trayectoria controlada hasta el pecho medio.",
+            youtubeQuery: "Press de banca plano con barra tecnica"
+          },
+          {
+            id: "j4_press_hombro_sentado",
+            name: "Press de Hombro Sentado con Mancuernas",
+            sets: 4,
+            repsText: "4 series de 10-12 repeticiones",
+            focus: "Deltoides Anterior y Medio",
+            isCompound: true,
+            note: "Respaldo casi vertical, baja las mancuernas hasta la altura de las orejas y empuja arriba.",
+            youtubeQuery: "Press de hombro sentado con mancuernas"
+          },
+          {
+            id: "j4_fondos_paralelas",
+            name: "Fondos en Paralelas",
+            sets: 3,
+            repsText: "3 series al fallo",
+            focus: "Pecho Inferior y Tríceps",
+            isCompound: true,
+            note: "Inclina ligeramente el torso hacia adelante y baja hasta que los hombros queden bajo los codos.",
+            youtubeQuery: "Fondos en paralelas pecho y triceps"
+          },
+          {
+            id: "j4_elevaciones_polea",
+            name: "Elevaciones Laterales en Polea",
+            sets: 5,
+            repsText: "5 series de 12-15 repeticiones",
+            focus: "Deltoides Lateral",
+            isCompound: false,
+            note: "Tensión continua desde el inicio del movimiento; sube el brazo hasta quedar paralelo al suelo.",
+            youtubeQuery: "Elevaciones laterales en polea baja"
+          },
+          {
+            id: "j4_triceps_sobre_cabeza",
+            name: "Extensión de Tríceps sobre la Cabeza",
+            sets: 4,
+            repsText: "4 series de 10-12 repeticiones",
+            focus: "Cabeza Larga Tríceps",
+            isCompound: false,
+            note: "Estira profundamente la cabeza larga bajando la mancuerna detrás de la nuca y extiende arriba.",
+            youtubeQuery: "Extension de triceps sobre la cabeza con mancuerna"
+          }
+        ]
+      },
+      {
+        id: "viernes",
+        short: "Vie",
+        dayNumber: "Día 5",
+        name: "Viernes · Tirón B",
+        muscles: "Espalda, Bíceps, Trapecios",
+        isRest: false,
+        exercises: [
+          {
+            id: "v5_dominadas",
+            name: "Dominadas (con peso o peso corporal)",
+            sets: 4,
+            repsText: "4 series de 6-10 repeticiones",
+            focus: "Dorsal Ancho y Redondo Mayor",
+            isCompound: true,
+            note: "Inicia llevando el pecho hacia la barra y desciende hasta estirar por completo los brazos.",
+            youtubeQuery: "Dominadas tecnica correcta espalda"
+          },
+          {
+            id: "v5_remo",
+            name: "Remo",
+            sets: 4,
+            repsText: "4 series de 8-12 repeticiones",
+            focus: "Densidad de Espalda",
+            isCompound: true,
+            note: "Mantén el pecho erguido y tira hacia el abdomen apretando escápulas en cada repetición.",
+            variants: [
+              { label: "Remo en Barra T" },
+              { label: "Remo con Agarre Estrecho" }
+            ],
+            youtubeQuery: "Remo sentado agarre estrecho y barra T"
+          },
+          {
+            id: "v5_pajaros",
+            name: "Pájaros con Mancuerna (Deltoide Posterior)",
+            sets: 4,
+            repsText: "4 series de 12-15 repeticiones",
+            focus: "Deltoides Posterior",
+            isCompound: false,
+            note: "Pecho apoyado en banco inclinado; abre los brazos hacia los lados sin usar impulso lumbar.",
+            youtubeQuery: "Pajaros con mancuernas en banco inclinado"
+          },
+          {
+            id: "v5_curl_inclinado",
+            name: "Curl de Bíceps Inclinado con Mancuernas",
+            sets: 4,
+            repsText: "4 series de 10-12 repeticiones",
+            focus: "Cabeza Larga del Bíceps",
+            isCompound: false,
+            note: "Deja los brazos colgando verticalmente detrás del torso para estirar al máximo el bíceps.",
+            youtubeQuery: "Curl de biceps inclinado con mancuernas"
+          },
+          {
+            id: "v5_encogimientos",
+            name: "Encogimientos de Hombros (Shrugs)",
+            sets: 4,
+            repsText: "4 series de 12-15 repeticiones",
+            focus: "Trapecio Superior",
+            isCompound: false,
+            note: "Eleva los hombros directamente hacia las orejas, sostén 1 segundo arriba y baja lento.",
+            youtubeQuery: "Encogimientos de hombros con mancuernas trapecio"
+          }
+        ]
+      },
+      {
+        id: "sabado",
+        short: "Sáb",
+        dayNumber: "Día 6",
+        name: "Sábado · Pierna B",
+        muscles: "Cuádriceps, Isquiotibiales, Abdomen",
+        isRest: false,
+        exercises: [
+          {
+            id: "s6_sentadilla",
+            name: "Sentadilla",
+            sets: 4,
+            repsText: "4 series de 8-12 repeticiones",
+            focus: "Cuádriceps y Glúteos",
+            isCompound: true,
+            note: "Controla el descenso buscando máxima flexión de rodilla y cadera sin perder estabilidad.",
+            variants: [
+              { label: "Sentadilla Búlgara" },
+              { label: "Sentadilla Hack" }
+            ],
+            youtubeQuery: "Sentadilla bulgara y sentadilla hack tecnica"
+          },
+          {
+            id: "s6_peso_muerto_rumano",
+            name: "Peso Muerto Rumano",
+            sets: 4,
+            repsText: "4 series de 8-10 repeticiones",
+            focus: "Isquiotibiales y Glúteos",
+            isCompound: true,
+            note: "Empuja la cadera hacia atrás con rodillas semirrígidas hasta sentir tensión en isquios.",
+            youtubeQuery: "Peso muerto rumano con mancuernas y barra"
+          },
+          {
+            id: "s6_prensa_variacion",
+            name: "Prensa de Piernas (Variación de posición de pies)",
+            sets: 3,
+            repsText: "3 series de 12-15 repeticiones",
+            focus: "Cuádriceps / Femorales",
+            isCompound: true,
+            note: "Pies más bajos enfatizan cuádriceps; pies más altos y abiertos enfocan glúteo e isquios.",
+            youtubeQuery: "Posicion de pies en prensa de piernas"
+          },
+          {
+            id: "s6_elevacion_gemelos",
+            name: "Elevación de Gemelos",
+            sets: 4,
+            repsText: "4 series de 15 repeticiones",
+            focus: "Gemelos y Sóleo",
+            isCompound: false,
+            note: "Controla el rebote en el punto más bajo y exprime la contracción en la cima.",
+            youtubeQuery: "Elevacion de gemelos tecnica"
+          },
+          {
+            id: "s6_elevacion_piernas_abdomen",
+            name: "Elevación de Piernas para Abdomen",
+            sets: 4,
+            repsText: "4 series de 12-15 repeticiones",
+            focus: "Recto Abdominal",
+            isCompound: false,
+            note: "Eleva las piernas enrolando la pelvis hacia arriba y baja sin balancearte.",
+            youtubeQuery: "Elevacion de piernas colgado abdomen"
+          }
+        ]
+      },
+      {
+        id: "domingo",
+        short: "Dom",
+        dayNumber: "Día 7",
+        name: "Domingo · Descanso Total y Recuperación",
+        muscles: "Recuperación Muscular y Sueño",
+        isRest: true,
+        restTitle: "Descanso e Higiene del Sueño",
+        restDescription: "Reservar suficiente tiempo en cama para lograr al menos 8 a 10 horas de descanso, asegurando la recuperación muscular y optimizando la producción de testosterona.",
+        exercises: []
+      }
+    ];
+
+    // =========================================================================
+    // 2. ESTADO GLOBAL + SELECTOR DE PERFIL DE 12 HORAS + VISTA PREVIA DE IMAGEN
+    // =========================================================================
+    const PROFILE_SESSION_KEY = "chikitrack_active_session_12h";
+    const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
+
+    function getTodayIndex() {
+      const jsDay = new Date().getDay();
+      return jsDay === 0 ? 6 : jsDay - 1;
+    }
+
+    function formatTimeNow() {
+      return new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit", hour12: true });
+    }
+
+    function profileKeyFromUser(user) {
+      return user === "Chikis" ? "chikis" : "santi";
+    }
+
+    const state = {
+      activeUser: "Santi",
+      activeTab: "workout",
+      selectedDayIndex: getTodayIndex(),
+      currentExerciseIdx: 0,
+      sessionStartTime: formatTimeNow(),
+      selectedVariants: {},
+      pendingPhotos: {},
+      sharedData: mergePhotosIntoState(readLocalBackup(), readLocalPhotos())
+    };
+
+    function applyAccentForUser(user) {
+      const root = document.documentElement;
+      if (user === "Santi") {
+        root.style.setProperty("--accent", "#30D158");
+        root.style.setProperty("--accent-soft", "rgba(48, 209, 88, 0.15)");
+        root.style.setProperty("--accent-border", "rgba(48, 209, 88, 0.35)");
+        root.style.setProperty("--accent-glow", "rgba(48, 209, 88, 0.28)");
+      } else {
+        root.style.setProperty("--accent", "#FF453A");
+        root.style.setProperty("--accent-soft", "rgba(255, 69, 58, 0.15)");
+        root.style.setProperty("--accent-border", "rgba(255, 69, 58, 0.35)");
+        root.style.setProperty("--accent-glow", "rgba(255, 69, 58, 0.28)");
+      }
+    }
+
+    function checkInitialProfileSession() {
+      try {
+        const raw = localStorage.getItem(PROFILE_SESSION_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const isValidUser = parsed.user === "Santi" || parsed.user === "Chikis";
+          const isFresh = typeof parsed.selectedAt === "number" && (Date.now() - parsed.selectedAt) < TWELVE_HOURS_MS;
+          if (isValidUser && isFresh) {
+            state.activeUser = parsed.user;
+            applyAccentForUser(parsed.user);
+            return;
+          }
+        }
+      } catch (_) {}
+
+      const modal = document.getElementById("profile-gate-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    window.confirmInitialProfile = function(user) {
+      try {
+        localStorage.setItem(PROFILE_SESSION_KEY, JSON.stringify({
+          user,
+          selectedAt: Date.now()
+        }));
+      } catch (_) {}
+
+      const modal = document.getElementById("profile-gate-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      window.switchUser(user);
+    };
+
+    function getActiveProfile() {
+      const key = profileKeyFromUser(state.activeUser);
+      return state.sharedData.profiles[key] || DEFAULT_SHARED_STATE.profiles[key];
+    }
+
+    function getMergedConfirmedPhotos() {
+      return {
+        ...(state.sharedData.profiles.santi?.exercisePhotos || {}),
+        ...(state.sharedData.profiles.chikis?.exercisePhotos || {})
+      };
+    }
+
+    // =========================================================================
+    // 3. TOAST DE NOTIFICACIONES (SIN ALERT)
+    // =========================================================================
+    let toastTimer = null;
+    window.showToast = function(msg) {
+      const container = document.getElementById("toast-container");
+      const msgEl = document.getElementById("toast-msg");
+      if (!container || !msgEl) return;
+      msgEl.textContent = msg;
+      container.classList.remove("opacity-0", "-translate-y-2");
+      container.classList.add("opacity-100", "translate-y-0");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        container.classList.add("opacity-0", "-translate-y-2");
+        container.classList.remove("opacity-100", "translate-y-0");
+      }, 2600);
+    };
+
+    // =========================================================================
+    // 4. ACCIONES INTERACTIVAS DE USUARIO, DÍAS Y EJERCICIOS
+    // =========================================================================
+    window.switchUser = function(user) {
+      state.activeUser = user;
+      applyAccentForUser(user);
+      try {
+        localStorage.setItem(PROFILE_SESSION_KEY, JSON.stringify({
+          user,
+          selectedAt: Date.now()
+        }));
+      } catch (_) {}
+      window.renderAll();
+      window.showToast(`Perfil activo: ${user}`);
+    };
+
+    window.selectDay = function(index) {
+      state.selectedDayIndex = Number(index);
+      state.currentExerciseIdx = 0;
+      state.sessionStartTime = formatTimeNow();
+      if (state.activeTab !== "workout") {
+        window.switchTab("workout");
+      } else {
+        window.renderAll();
+      }
+    };
+
+    window.switchTab = function(tab) {
+      state.activeTab = tab;
+      document.getElementById("view-workout").classList.toggle("hidden", tab !== "workout");
+      document.getElementById("view-progress").classList.toggle("hidden", tab !== "progress");
+
+      const tabW = document.getElementById("tab-workout");
+      const tabP = document.getElementById("tab-progress");
+      if (tab === "workout") {
+        tabW.className = "flex flex-col items-center justify-center gap-1 accent-text transition";
+        tabP.className = "flex flex-col items-center justify-center gap-1 text-[#8E8E93] transition";
+      } else {
+        tabP.className = "flex flex-col items-center justify-center gap-1 accent-text transition";
+        tabW.className = "flex flex-col items-center justify-center gap-1 text-[#8E8E93] transition";
+      }
+      window.renderAll();
+    };
+
+    window.selectExercise = function(idx) {
+      const day = ROUTINE_DAYS[state.selectedDayIndex];
+      if (!day || day.isRest) return;
+      state.currentExerciseIdx = Math.max(0, Math.min(idx, day.exercises.length - 1));
+      renderWorkoutView();
+    };
+
+    window.prevExercise = function() {
+      if (state.currentExerciseIdx > 0) {
+        state.currentExerciseIdx--;
+        renderWorkoutView();
+      }
+    };
+
+    window.nextExercise = function() {
+      const day = ROUTINE_DAYS[state.selectedDayIndex];
+      if (day && !day.isRest && state.currentExerciseIdx < day.exercises.length - 1) {
+        state.currentExerciseIdx++;
+        renderWorkoutView();
+      }
+    };
+
+    window.selectVariant = function(exId, variantIdx) {
+      state.selectedVariants[exId] = variantIdx;
+      renderWorkoutView();
+    };
+
+    window.toggleSet = async function(exId, setIdx, totalSets, isCompound) {
+      const profileKey = profileKeyFromUser(state.activeUser);
+      const profile = getActiveProfile();
+      const dayId = ROUTINE_DAYS[state.selectedDayIndex].id;
+
+      const currentSetsMap = structuredClone(profile.completedSets || {});
+      if (!currentSetsMap[dayId]) currentSetsMap[dayId] = {};
+      if (!Array.isArray(currentSetsMap[dayId][exId]) || currentSetsMap[dayId][exId].length !== totalSets) {
+        currentSetsMap[dayId][exId] = Array(totalSets).fill(false);
+      }
+
+      const arr = currentSetsMap[dayId][exId];
+      arr[setIdx] = !arr[setIdx];
+
+      if (arr[setIdx]) {
+        window.startRestTimer(isCompound ? 120 : 90);
+      }
+
+      state.sharedData.profiles[profileKey].completedSets = currentSetsMap;
+      renderWorkoutView();
+      await syncProfilePatch(profileKey, { completedSets: currentSetsMap });
+    };
+
+    // =========================================================================
+    // 5. CARGA ÚNICA DE IMAGEN (DRAG & DROP + VISTA PREVIA + CONFIRMACIÓN BLOQUEADA)
+    // =========================================================================
+    async function stageImageFileForPreview(mediaKey, file) {
+      if (!file || !file.type.startsWith("image/")) {
+        window.showToast("Por favor selecciona o arrastra una imagen válida");
+        return;
+      }
+
+      const confirmedPhotos = getMergedConfirmedPhotos();
+      if (confirmedPhotos[mediaKey]) {
+        window.showToast("Esta imagen ya fue confirmada y está bloqueada");
+        return;
+      }
+
+      try {
+        const previewUrl = await fileToSquareBase64(file);
+        state.pendingPhotos[mediaKey] = { file, previewUrl };
+        renderWorkoutView();
+        window.showToast("Vista previa lista · Confirma para fijar");
+      } catch (e) {
+        window.showToast("No se pudo procesar la imagen");
+      }
+    }
+
+    window.handleCustomImageUpload = function(mediaKey, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      stageImageFileForPreview(mediaKey, file);
+    };
+
+    window.handleDropzoneDragOver = function(event, el) {
+      event.preventDefault();
+      event.stopPropagation();
+      el.classList.add("dropzone-active");
+    };
+
+    window.handleDropzoneDragLeave = function(event, el) {
+      event.preventDefault();
+      event.stopPropagation();
+      el.classList.remove("dropzone-active");
+    };
+
+    window.handleDropzoneDrop = function(event, mediaKey, el) {
+      event.preventDefault();
+      event.stopPropagation();
+      el.classList.remove("dropzone-active");
+
+      const confirmedPhotos = getMergedConfirmedPhotos();
+      if (confirmedPhotos[mediaKey]) {
+        window.showToast("Esta imagen ya está confirmada y bloqueada");
+        return;
+      }
+
+      const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      if (file) {
+        stageImageFileForPreview(mediaKey, file);
+      }
+    };
+
+    window.cancelPendingImage = function(mediaKey) {
+      delete state.pendingPhotos[mediaKey];
+      renderWorkoutView();
+      window.showToast("Vista previa cancelada");
+    };
+
+    window.confirmPendingImage = async function(mediaKey) {
+      const pending = state.pendingPhotos[mediaKey];
+      if (!pending) return;
+
+      const confirmedPhotos = getMergedConfirmedPhotos();
+      if (confirmedPhotos[mediaKey]) {
+        delete state.pendingPhotos[mediaKey];
+        renderWorkoutView();
+        window.showToast("La imagen ya había sido confirmada");
+        return;
+      }
+
+      const profileKey = profileKeyFromUser(state.activeUser);
+      const profile = getActiveProfile();
+
+      delete state.pendingPhotos[mediaKey];
+      const nextPhotos = await saveExercisePhoto(profileKey, profile, mediaKey, pending.previewUrl);
+      state.sharedData.profiles[profileKey].exercisePhotos = nextPhotos;
+
+      renderWorkoutView();
+      window.showToast("Imagen confirmada y bloqueada para ambos");
+    };
+
+    // =========================================================================
+    // 6. REGISTRO AUTOMÁTICO DE ASISTENCIA, REINICIO SEMANAL Y PESO CORPORAL
+    // =========================================================================
+    let isFinishingWorkout = false;
+
+    window.finishDailyWorkout = async function() {
+      if (isFinishingWorkout) return;
+      isFinishingWorkout = true;
+
+      try {
+        const day = ROUTINE_DAYS[state.selectedDayIndex];
+        const user = state.activeUser;
+        const profileKey = profileKeyFromUser(user);
+        const profile = getActiveProfile();
+        const finishTime = formatTimeNow();
+
+        const nextAttendance = await logWorkoutAttendance(profileKey, profile, day.name, {
+          dayId: day.id,
+          muscles: day.muscles,
+          startTime: state.sessionStartTime,
+          endTime: finishTime
+        });
+
+        state.sharedData.profiles[profileKey].attendance = nextAttendance;
+        window.showToast(`¡Rutina finalizada! Asistencia de ${user} registrada`);
+        window.switchTab("progress");
+      } catch (err) {
+        console.warn("Error al finalizar rutina:", err);
+        window.showToast("Asistencia guardada localmente; revisando conexión");
+        window.switchTab("progress");
+      } finally {
+        isFinishingWorkout = false;
+      }
+    };
+
+    window.deleteAttendance = async function(ownerKey, recordId) {
+      const profile = state.sharedData.profiles[ownerKey];
+      if (!profile) return;
+      const rec = (profile.attendance || []).find(r => r.id === recordId);
+      if (!rec) return;
+      if (!window.confirm(`¿Eliminar la asistencia de ${profile.name} · ${rec.dayLabel} (${rec.date})?`)) return;
+
+      const nextAttendance = (profile.attendance || []).filter(r => r.id !== recordId);
+      state.sharedData.profiles[ownerKey].attendance = nextAttendance;
+      await syncProfilePatch(ownerKey, { attendance: nextAttendance });
+      window.renderAll();
+      window.showToast("Asistencia eliminada");
+    };
+
+    window.resetWeek = async function() {
+      const user = state.activeUser;
+      const profileKey = profileKeyFromUser(user);
+      const profile = getActiveProfile();
+
+      if (!window.confirm(`¿Cerrar la semana de ${user}? Se sumará +1 a sus semanas completadas y se limpiarán sus asistencias de esta semana.`)) return;
+
+      const nextWeeks = await resetWeekAndCountCompletion(profileKey, profile);
+      state.sharedData.profiles[profileKey].completedWeeks = nextWeeks;
+      state.sharedData.profiles[profileKey].attendance = [];
+      state.sharedData.profiles[profileKey].completedSets = {};
+      state.currentExerciseIdx = 0;
+      state.sessionStartTime = formatTimeNow();
+
+      window.renderAll();
+      showWeekCelebration(user, nextWeeks);
+    };
+
+    function showWeekCelebration(user, weeks) {
+      const modal = document.getElementById("week-celebration");
+      document.getElementById("celebration-title").textContent = `¡Semana completada, ${user}!`;
+      document.getElementById("celebration-count").textContent = weeks;
+      document.getElementById("celebration-count-label").textContent = weeks === 1 ? "semana completada" : "semanas completadas";
+      const burst = document.getElementById("celebration-burst");
+      burst.innerHTML = Array.from({ length: 14 }, (_, i) => {
+        const angle = (i / 14) * Math.PI * 2;
+        const dist = 70 + (i % 3) * 22;
+        return `<span style="--dx:${Math.cos(angle) * dist}px;--dy:${Math.sin(angle) * dist}px;animation-delay:${(i % 4) * 40}ms"></span>`;
+      }).join("");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("celebration-close").focus();
+    }
+
+    window.closeWeekCelebration = function() {
+      const modal = document.getElementById("week-celebration");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.goToProgressFromCelebration = function() {
+      window.closeWeekCelebration();
+      window.switchTab("progress");
+    };
+
+    window.logBodyWeight = async function() {
+      const input = document.getElementById("input-body-weight");
+      const val = parseFloat(input.value);
+      if (isNaN(val) || val < 30 || val > 250) {
+        window.showToast("Ingresa un peso válido en kg");
+        return;
+      }
+      const user = state.activeUser;
+      const profileKey = profileKeyFromUser(user);
+      const profile = getActiveProfile();
+
+      const nextWeights = [
+        ...(profile.monthlyWeights || []),
+        {
+          id: `w_${Date.now()}`,
+          weightKg: Number(val.toFixed(1)),
+          month: new Date().toLocaleDateString("es-CO", { day: "2-digit", month: "short" }),
+          recordedAt: Date.now()
+        }
+      ];
+
+      input.value = "";
+      state.sharedData.profiles[profileKey].monthlyWeights = nextWeights;
+      await syncProfilePatch(profileKey, { monthlyWeights: nextWeights });
+      renderProgressView();
+      window.showToast(`Peso registrado para ${user}: ${val.toFixed(1)} kg`);
+    };
+
+    // =========================================================================
+    // 7. TEMPORIZADOR DE DESCANSO FLOTANTE (60s, 90s, 120s, 180s)
+    // =========================================================================
+    let restSeconds = 90;
+    let restPaused = false;
+    let restInterval = null;
+
+    function playSoftChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } catch (_) {}
+    }
+
+    window.startRestTimer = function(seconds = 90) {
+      restSeconds = seconds;
+      restPaused = false;
+      document.getElementById("rest-island").classList.remove("hidden");
+      document.getElementById("btn-rest-toggle").textContent = "Pausa";
+      document.getElementById("rest-status-label").textContent = "Descanso activo";
+      document.getElementById("rest-pulse-dot").classList.add("animate-ping");
+      updateRestDisplay();
+
+      if (restInterval) clearInterval(restInterval);
+      restInterval = setInterval(() => {
+        if (restPaused) return;
+        restSeconds--;
+        if (restSeconds <= 0) {
+          clearInterval(restInterval);
+          restInterval = null;
+          playSoftChime();
+          document.getElementById("rest-island").classList.add("hidden");
+          window.showToast("¡Descanso terminado! Siguiente serie");
+        } else {
+          updateRestDisplay();
+        }
+      }, 1000);
+    };
+
+    window.togglePauseRestTimer = function() {
+      restPaused = !restPaused;
+      document.getElementById("btn-rest-toggle").textContent = restPaused ? "Reanudar" : "Pausa";
+      document.getElementById("rest-status-label").textContent = restPaused ? "En pausa" : "Descanso activo";
+      document.getElementById("rest-pulse-dot").classList.toggle("animate-ping", !restPaused);
+    };
+
+    window.addRestSeconds = function(extra) {
+      restSeconds += extra;
+      updateRestDisplay();
+    };
+
+    window.stopRestTimer = function() {
+      if (restInterval) clearInterval(restInterval);
+      restInterval = null;
+      restPaused = false;
+      document.getElementById("rest-island").classList.add("hidden");
+    };
+
+    function updateRestDisplay() {
+      const m = String(Math.floor(restSeconds / 60)).padStart(2, "0");
+      const s = String(restSeconds % 60).padStart(2, "0");
+      document.getElementById("rest-timer-display").textContent = `${m}:${s}`;
+    }
+
+    // =========================================================================
+    // 8. RENDERIZADO DE UI (DRAG & DROP + CONFIRMACIÓN BLOQUEADA + DOMINGO)
+    // =========================================================================
+    window.renderAll = function() {
+      renderUserHeader();
+      renderDaySelector();
+      if (state.activeTab === "workout") {
+        renderWorkoutView();
+      } else {
+        renderProgressView();
+      }
+    };
+
+    function renderUserHeader() {
+      const btnS = document.getElementById("btn-user-santi");
+      const btnC = document.getElementById("btn-user-chikis");
+      if (state.activeUser === "Santi") {
+        btnS.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#30D158] text-black transition-all flex items-center gap-1.5";
+        btnC.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#8E8E93] hover:text-white transition-all flex items-center gap-1.5";
+      } else {
+        btnC.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FF453A] text-white transition-all flex items-center gap-1.5";
+        btnS.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#8E8E93] hover:text-white transition-all flex items-center gap-1.5";
+      }
+    }
+
+    function renderDaySelector() {
+      const container = document.getElementById("day-pills");
+      const profile = getActiveProfile();
+      const attendance = profile.attendance || [];
+
+      container.innerHTML = ROUTINE_DAYS.map((d, idx) => {
+        const isSelected = idx === state.selectedDayIndex;
+        const hasDone = attendance.some(r => r.dayId === d.id || r.dayLabel === d.name);
+
+        return `
+          <button type="button" onclick="window.selectDay(${idx})"
+            class="py-2 px-1 rounded-xl flex flex-col items-center justify-center transition-all duration-200 ${
+              isSelected
+                ? "accent-bg text-black font-extrabold shadow-md"
+                : "text-[#8E8E93] hover:text-white hover:bg-white/5 font-semibold"
+            }">
+            <span class="text-xs leading-none">${d.short}</span>
+            <span class="w-1.5 h-1.5 rounded-full mt-1.5 ${
+              isSelected ? "bg-black/70" : hasDone ? "accent-bg" : "bg-transparent"
+            }"></span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderWorkoutView() {
+      const day = ROUTINE_DAYS[state.selectedDayIndex];
+      const user = state.activeUser;
+      const profile = getActiveProfile();
+
+      document.getElementById("day-badge").textContent = day.dayNumber;
+      document.getElementById("session-clock-badge").textContent = `Inicio: ${state.sessionStartTime}`;
+      document.getElementById("day-title").textContent = day.name;
+      document.getElementById("day-subtitle").textContent = day.muscles;
+
+      const stage = document.getElementById("exercise-stage");
+      const dotsBar = document.getElementById("exercise-dots-bar");
+
+      if (day.isRest) {
+        dotsBar.classList.add("hidden");
+        document.getElementById("day-progress-text").textContent = "Descanso";
+        const trainingDays = ROUTINE_DAYS.filter(d => !d.isRest);
+        const attendance = profile.attendance || [];
+        const doneIds = new Set(
+          attendance.map(r => r.dayId || ROUTINE_DAYS.find(td => td.name === r.dayLabel)?.id).filter(Boolean)
+        );
+        const doneCount = trainingDays.filter(d => doneIds.has(d.id)).length;
+        const weeks = Number(profile.completedWeeks) || 0;
+        const headline = doneCount === trainingDays.length
+          ? "¡Semana perfecta!"
+          : doneCount >= 4
+            ? "¡Gran semana!"
+            : doneCount > 0
+              ? "Cada sesión cuenta"
+              : "Hoy toca recargar";
+        const message = doneCount === trainingDays.length
+          ? `${user}, completaste los ${trainingDays.length} entrenamientos de lunes a sábado. Hoy tu cuerpo construye lo que entrenaste.`
+          : doneCount > 0
+            ? `${user}, sumaste ${doneCount} de ${trainingDays.length} sesiones esta semana. El descanso de hoy también es parte del progreso.`
+            : `${user}, el domingo es para recuperar. La próxima semana arranca de cero y con energía.`;
+
+        stage.innerHTML = `
+          <div class="space-y-4">
+            <section class="glass-card rounded-3xl p-6 text-center space-y-5 relative overflow-hidden">
+              <div class="celebrate-glow" aria-hidden="true"></div>
+              <div class="relative w-20 h-20 mx-auto rounded-3xl accent-soft-bg border accent-border flex items-center justify-center animate-pulse-soft">
+                <svg class="w-10 h-10 accent-text" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/>
+                </svg>
+              </div>
+              <div class="relative space-y-2">
+                <span class="text-[11px] font-bold uppercase tracking-widest accent-text">Resumen semanal · Día 7</span>
+                <h3 class="text-2xl font-extrabold text-white tracking-tight">${headline}</h3>
+                <p class="text-sm text-[#A1A1A6] leading-relaxed max-w-md mx-auto">${message}</p>
+              </div>
+
+              <div class="relative grid grid-cols-6 gap-1.5" aria-label="Sesiones de lunes a sábado">
+                ${trainingDays.map(d => {
+                  const done = doneIds.has(d.id);
+                  return `
+                    <div class="flex flex-col items-center gap-1.5">
+                      <div class="w-9 h-9 rounded-full flex items-center justify-center border ${done ? "accent-bg text-black border-transparent" : "bg-black/60 text-[#48484A] border-white/10"}">
+                        ${done
+                          ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
+                          : '<span class="w-1.5 h-1.5 rounded-full bg-current"></span>'}
+                      </div>
+                      <span class="text-[10px] font-semibold ${done ? "text-white" : "text-[#8E8E93]"}">${d.short}</span>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+
+              <div class="relative grid grid-cols-2 gap-3 text-left">
+                <div class="glass-sub rounded-2xl p-3.5">
+                  <div class="text-[11px] text-[#8E8E93] font-semibold">Esta semana</div>
+                  <div class="text-xl font-extrabold text-white mt-0.5">${doneCount}<span class="text-sm text-[#8E8E93] font-bold"> / ${trainingDays.length}</span></div>
+                </div>
+                <div class="glass-sub rounded-2xl p-3.5">
+                  <div class="text-[11px] text-[#8E8E93] font-semibold">Semanas completadas</div>
+                  <div class="text-xl font-extrabold accent-text mt-0.5">${weeks}</div>
+                </div>
+              </div>
+
+              <button type="button" onclick="window.resetWeek()"
+                class="relative w-full accent-bg text-black font-extrabold text-base py-4 rounded-2xl shadow-lg active:scale-[0.98] transition flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>
+                <span>Reiniciar semana</span>
+              </button>
+              <p class="relative text-[11px] text-[#8E8E93]">Suma +1 a tus semanas y limpia las asistencias de ${user}. Tu historial de peso se conserva.</p>
+            </section>
+
+            <section class="glass-card rounded-3xl p-5 space-y-3 text-left">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest accent-text">Recuperación</span>
+                <h3 class="text-base font-extrabold text-white mt-1">${day.restTitle}</h3>
+                <p class="text-xs text-[#A1A1A6] leading-relaxed mt-1">${day.restDescription}</p>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="glass-sub rounded-2xl p-3.5">
+                  <div class="text-xs font-bold text-white">8 a 10 Horas</div>
+                  <div class="text-[11px] text-[#8E8E93] mt-0.5">Sueño profundo reparador</div>
+                </div>
+                <div class="glass-sub rounded-2xl p-3.5">
+                  <div class="text-xs font-bold text-white">Optimización Hormonal</div>
+                  <div class="text-[11px] text-[#8E8E93] mt-0.5">Recuperación muscular y testosterona</div>
+                </div>
+              </div>
+            </section>
+          </div>
+        `;
+        return;
+      }
+
+      dotsBar.classList.remove("hidden");
+      const totalEx = day.exercises.length;
+      if (state.currentExerciseIdx >= totalEx) state.currentExerciseIdx = 0;
+
+      const userDaySets = (profile.completedSets && profile.completedSets[day.id]) || {};
+      let completedExercisesCount = 0;
+      day.exercises.forEach(ex => {
+        const arr = userDaySets[ex.id] || [];
+        if (arr.length === ex.sets && arr.every(Boolean)) completedExercisesCount++;
+      });
+      document.getElementById("day-progress-text").textContent = `${completedExercisesCount} / ${totalEx}`;
+
+      const pillsContainer = document.getElementById("exercise-step-pills");
+      pillsContainer.innerHTML = day.exercises.map((ex, idx) => {
+        const arr = userDaySets[ex.id] || [];
+        const isDone = arr.length === ex.sets && arr.every(Boolean);
+        const isCurrent = idx === state.currentExerciseIdx;
+        return `
+          <button type="button" onclick="window.selectExercise(${idx})"
+            class="h-7 px-3 rounded-full text-xs font-bold transition-all shrink-0 ${
+              isCurrent
+                ? "accent-bg text-black scale-105"
+                : isDone
+                  ? "accent-soft-bg accent-text border accent-border"
+                  : "bg-[#1C1C1E] text-[#8E8E93] border border-white/10"
+            }">
+            ${idx + 1}
+          </button>
+        `;
+      }).join("");
+
+      const ex = day.exercises[state.currentExerciseIdx];
+      const setsState = Array.isArray(userDaySets[ex.id]) && userDaySets[ex.id].length === ex.sets
+        ? userDaySets[ex.id]
+        : Array(ex.sets).fill(false);
+
+      const variantIdx = state.selectedVariants[ex.id] || 0;
+      const activeTitle = ex.variants ? `${ex.name} · ${ex.variants[variantIdx].label}` : ex.name;
+      const mediaKey = `${ex.id}_v${variantIdx}`;
+
+      const confirmedPhotos = getMergedConfirmedPhotos();
+      const confirmedPhotoUrl = confirmedPhotos[mediaKey];
+      const pendingPhoto = state.pendingPhotos[mediaKey];
+
+      const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.youtubeQuery)}`;
+      const isLastExercise = state.currentExerciseIdx === totalEx - 1;
+
+      let photoSlotHtml = "";
+      if (confirmedPhotoUrl) {
+        photoSlotHtml = `
+          <div class="aspect-square w-full max-w-[360px] mx-auto bg-black rounded-2xl border border-white/10 overflow-hidden relative flex items-center justify-center select-none">
+            <img src="${confirmedPhotoUrl}" alt="${activeTitle}" class="w-full h-full object-contain bg-black pointer-events-none" />
+            <div class="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md border border-white/15 px-3 py-1 rounded-full flex items-center gap-1.5 text-[10px] font-bold text-white/85 shadow-lg">
+              <svg class="w-3 h-3 accent-text" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+              <span>Imagen confirmada y bloqueada</span>
+            </div>
+          </div>
+        `;
+      } else if (pendingPhoto) {
+        photoSlotHtml = `
+          <div class="aspect-square w-full max-w-[360px] mx-auto bg-black rounded-2xl border-2 accent-border overflow-hidden relative flex items-center justify-center">
+            <img src="${pendingPhoto.previewUrl}" alt="Vista previa de ${activeTitle}" class="w-full h-full object-contain bg-black" />
+            <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/95 via-black/80 to-transparent flex items-center justify-center gap-2">
+              <button type="button" onclick="window.cancelPendingImage('${mediaKey}')"
+                class="px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold backdrop-blur-md transition active:scale-95">
+                Cancelar
+              </button>
+              <button type="button" onclick="window.confirmPendingImage('${mediaKey}')"
+                class="px-4 py-2 rounded-full accent-bg text-black text-xs font-extrabold shadow-lg transition active:scale-95 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Confirmar imagen</span>
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        photoSlotHtml = `
+          <div
+            ondragover="window.handleDropzoneDragOver(event, this)"
+            ondragleave="window.handleDropzoneDragLeave(event, this)"
+            ondrop="window.handleDropzoneDrop(event, '${mediaKey}', this)"
+            class="aspect-square w-full max-w-[360px] mx-auto bg-black rounded-2xl border-2 border-dashed border-white/15 hover:border-white/30 overflow-hidden relative flex items-center justify-center transition-colors">
+            <div class="p-6 text-center flex flex-col items-center justify-center space-y-3">
+              <div class="w-14 h-14 rounded-2xl bg-[#1C1C1E] border border-white/10 flex items-center justify-center text-[#8E8E93]">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div class="space-y-1">
+                <p class="text-xs font-bold text-white">${activeTitle}</p>
+                <p class="text-[11px] text-[#8E8E93]">Arrastra y suelta aquí tu imagen 1:1 (subida única)</p>
+              </div>
+              <label class="accent-bg text-black font-bold text-xs px-4 py-2.5 rounded-full cursor-pointer shadow-lg active:scale-95 transition inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                </svg>
+                <span>Seleccionar imagen (1:1)</span>
+                <input type="file" accept="image/*" class="hidden" onchange="window.handleCustomImageUpload('${mediaKey}', this)" />
+              </label>
+            </div>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <article class="glass-card rounded-3xl p-5 space-y-4 transition-all duration-300">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-[#8E8E93] uppercase tracking-wider">
+                Ejercicio ${state.currentExerciseIdx + 1} de ${totalEx} · ${ex.focus}
+              </span>
+              <a href="${ytUrl}" target="_blank" rel="noopener noreferrer"
+                class="bg-white/5 hover:bg-white/15 border border-white/10 px-2.5 py-1 rounded-full text-[11px] font-semibold text-white/90 flex items-center gap-1 transition shrink-0">
+                <span>↗ Video explicativo</span>
+              </a>
+            </div>
+
+            <h3 class="text-lg font-extrabold text-white leading-snug">
+              ${ex.name}
+            </h3>
+
+            <div class="inline-flex items-center accent-soft-bg border accent-border px-3 py-1 rounded-full">
+              <span class="text-xs font-extrabold accent-text">${ex.repsText}</span>
+            </div>
+          </div>
+
+          ${
+            ex.variants
+              ? `
+              <div class="flex flex-wrap items-center gap-1.5 bg-black/60 p-1.5 rounded-2xl border border-white/10">
+                ${ex.variants.map((v, vIdx) => `
+                  <button type="button" onclick="window.selectVariant('${ex.id}', ${vIdx})"
+                    class="flex-1 min-w-[90px] py-1.5 px-2.5 rounded-xl text-xs font-semibold transition ${
+                      vIdx === variantIdx
+                        ? "bg-[#2C2C2E] text-white shadow"
+                        : "text-[#8E8E93] hover:text-white"
+                    }">
+                    ${v.label}
+                  </button>
+                `).join("")}
+              </div>
+              `
+              : ""
+          }
+
+          ${photoSlotHtml}
+
+          <p class="text-xs text-[#A1A1A6] leading-relaxed bg-black/40 rounded-2xl p-3.5 border border-white/5">
+            ${ex.note}
+          </p>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-[#8E8E93]">Series completadas</span>
+              <span class="text-xs font-bold accent-text">${setsState.filter(Boolean).length}/${ex.sets}</span>
+            </div>
+            <div class="grid grid-cols-${Math.min(ex.sets, 5)} gap-2">
+              ${setsState.map((done, sIdx) => `
+                <button type="button" onclick="window.toggleSet('${ex.id}', ${sIdx}, ${ex.sets}, ${ex.isCompound})"
+                  class="py-3 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 transition-all active:scale-95 ${
+                    done
+                      ? "accent-bg text-black shadow-md"
+                      : "glass-sub text-white/85 hover:border-white/25"
+                  }">
+                  <span>Serie ${sIdx + 1}</span>
+                  <span class="text-[10px] ${done ? "text-black/80 font-extrabold" : "text-[#8E8E93]"}">
+                    ${done ? "✓ Lista" : "Pendiente"}
+                  </span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="pt-1">
+            ${
+              !isLastExercise
+                ? `
+                <button type="button" onclick="window.nextExercise()"
+                  class="w-full py-3.5 rounded-2xl bg-[#2C2C2E] hover:bg-[#3A3A3C] text-white font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.99]">
+                  <span>Siguiente Ejercicio</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                `
+                : `
+                <button type="button" onclick="window.finishDailyWorkout()"
+                  class="w-full py-4 rounded-2xl accent-bg text-black font-extrabold text-sm accent-shadow flex items-center justify-center gap-2 transition active:scale-[0.99]">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Finalizar Rutina y Registrar Asistencia</span>
+                </button>
+                `
+            }
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProgressView() {
+      const user = state.activeUser;
+      const santiProfile = state.sharedData.profiles.santi || DEFAULT_SHARED_STATE.profiles.santi;
+      const chikisProfile = state.sharedData.profiles.chikis || DEFAULT_SHARED_STATE.profiles.chikis;
+      const activeProfile = getActiveProfile();
+
+      const santiSessions = new Set(
+        (santiProfile.attendance || []).map(r => r.dayId || r.dayLabel)
+      ).size;
+      const chikisSessions = new Set(
+        (chikisProfile.attendance || []).map(r => r.dayId || r.dayLabel)
+      ).size;
+
+      document.getElementById("stat-santi-sessions").textContent = `${Math.min(santiSessions, 6)} / 6 sesiones`;
+      document.getElementById("bar-santi-sessions").style.width = `${Math.min(100, (santiSessions / 6) * 100)}%`;
+
+      document.getElementById("stat-chikis-sessions").textContent = `${Math.min(chikisSessions, 6)} / 6 sesiones`;
+      document.getElementById("bar-chikis-sessions").style.width = `${Math.min(100, (chikisSessions / 6) * 100)}%`;
+
+      const cw = {
+        Santi: Number(santiProfile.completedWeeks) || 0,
+        Chikis: Number(chikisProfile.completedWeeks) || 0
+      };
+      [["Santi", "santi", "#30D158"], ["Chikis", "chikis", "#FF453A"]].forEach(([name, key, color]) => {
+        document.getElementById(`stat-${key}-weeks`).textContent = cw[name];
+        document.getElementById(`stat-${key}-weeks-label`).textContent = cw[name] === 1 ? "semana" : "semanas";
+        const card = document.getElementById(`weeks-card-${key}`);
+        card.style.borderColor = name === user ? `${color}66` : "rgba(255,255,255,0.05)";
+      });
+
+      document.getElementById("weight-user-label").textContent = user;
+      const weights = activeProfile.monthlyWeights || [];
+      const latestBadge = document.getElementById("latest-weight-badge");
+      const chartBox = document.getElementById("weight-chart-box");
+
+      if (weights.length === 0) {
+        latestBadge.textContent = "-- kg";
+        chartBox.innerHTML = `<p class="text-xs text-[#8E8E93] text-center">Registra el peso actual de ${user} para visualizar su curva mensual.</p>`;
+      } else {
+        const latest = weights[weights.length - 1];
+        latestBadge.textContent = `${latest.weightKg} kg`;
+        const strokeColor = user === "Santi" ? "#30D158" : "#FF453A";
+
+        if (weights.length === 1) {
+          chartBox.innerHTML = `
+            <div class="text-center space-y-1">
+              <div class="text-2xl font-extrabold" style="color:${strokeColor}">${latest.weightKg} kg</div>
+              <div class="text-[11px] text-[#8E8E93]">Registrado el ${latest.month} · Agrega otro registro para trazar la línea</div>
+            </div>
+          `;
+        } else {
+          const vals = weights.map(w => w.weightKg);
+          const minW = Math.min(...vals) - 1;
+          const maxW = Math.max(...vals) + 1;
+          const range = Math.max(maxW - minW, 1);
+          const svgW = 320;
+          const svgH = 110;
+          const padX = 24;
+          const padY = 20;
+
+          const points = weights.map((item, i) => {
+            const x = padX + (i / (weights.length - 1)) * (svgW - padX * 2);
+            const y = svgH - padY - ((item.weightKg - minW) / range) * (svgH - padY * 2);
+            return { x, y, weight: item.weightKg, date: item.month };
+          });
+
+          const polyPoints = points.map(p => `${p.x},${p.y}`).join(" ");
+          chartBox.innerHTML = `
+            <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-32 overflow-visible">
+              <polyline fill="none" stroke="${strokeColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}" />
+              ${points.map(p => `
+                <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#000000" stroke="${strokeColor}" stroke-width="2.5" />
+                <text x="${p.x}" y="${p.y - 9}" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">${p.weight}</text>
+                <text x="${p.x}" y="${svgH - 3}" text-anchor="middle" fill="#8E8E93" font-size="8.5">${p.date}</text>
+              `).join("")}
+            </svg>
+          `;
+        }
+      }
+
+      const combinedAttendance = [
+        ...(santiProfile.attendance || []).map(r => ({ ...r, ownerKey: "santi", ownerName: "Santi" })),
+        ...(chikisProfile.attendance || []).map(r => ({ ...r, ownerKey: "chikis", ownerName: "Chikis" }))
+      ].sort((a, b) => String(b.id).localeCompare(String(a.id)));
+
+      const listEl = document.getElementById("attendance-list");
+      document.getElementById("total-attendance-count").textContent = `${combinedAttendance.length} registros`;
+
+      if (combinedAttendance.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-black/50 rounded-2xl p-4 text-center border border-white/5">
+            <p class="text-xs text-[#8E8E93]">Aún no hay sesiones finalizadas. Al terminar tu rutina del día, pulsa <strong class="text-white">"Finalizar Rutina"</strong> y aparecerá aquí como <strong class="accent-text">Asistido</strong>.</p>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = combinedAttendance.map(rec => {
+          const isSanti = rec.ownerName === "Santi";
+          const badgeColor = isSanti ? "bg-[#30D158]/15 text-[#30D158] border-[#30D158]/30" : "bg-[#FF453A]/15 text-[#FF453A] border-[#FF453A]/30";
+          const timeRange = rec.startTime && rec.endTime ? `${rec.startTime} – ${rec.endTime}` : (rec.time || "");
+          return `
+            <div class="glass-sub rounded-2xl p-3.5 flex items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${badgeColor}">${rec.ownerName}</span>
+                  <span class="text-[11px] font-extrabold text-emerald-400">✓ ${rec.status}</span>
+                </div>
+                <div class="text-sm font-bold text-white">${rec.dayLabel}</div>
+                <div class="text-[11px] text-[#8E8E93]">${rec.date}${timeRange ? ` · ${timeRange}` : ""}</div>
+              </div>
+              <button type="button" onclick="window.deleteAttendance('${rec.ownerKey}', '${rec.id}')"
+                class="w-9 h-9 rounded-full bg-black/50 flex items-center justify-center text-[#8E8E93] hover:text-[#FF453A] hover:bg-[#FF453A]/15 active:scale-95 transition shrink-0"
+                title="Eliminar asistencia" aria-label="Eliminar asistencia de ${rec.ownerName} · ${rec.dayLabel}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></svg>
+              </button>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    checkInitialProfileSession();
+    window.renderAll();
+
+    // Toca el texto de estado para volver a probar la conexión con Firebase
+    const syncLabelEl = document.getElementById("sync-label");
+    if (syncLabelEl) {
+      syncLabelEl.style.cursor = "pointer";
+      syncLabelEl.title = "Toca para probar la conexión con Firebase";
+      syncLabelEl.addEventListener("click", () => window.runCloudDiagnostic());
+    }
+
+    subscribeToSharedState((sharedState) => {
+      state.sharedData = sharedState;
+      window.renderAll();
+    });
+
+  </script>
+</body>
+</html>
