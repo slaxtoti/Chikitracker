@@ -1891,9 +1891,46 @@
     // =========================================================================
     // 8. TEMPORIZADOR DE DESCANSO FLOTANTE (60s, 90s, 120s, 180s)
     // =========================================================================
-    let restSeconds = 90;
+    let restEndTimestamp = null;
+    let restRemainingWhenPaused = 90;
     let restPaused = false;
     let restInterval = null;
+
+    function getRestSecondsLeft() {
+      if (restPaused) return Math.max(0, Math.ceil(restRemainingWhenPaused));
+      if (!restEndTimestamp) return 0;
+      return Math.max(0, Math.ceil((restEndTimestamp - Date.now()) / 1000));
+    }
+
+    function syncMediaSession(secondsLeft) {
+      if (!("mediaSession" in navigator)) return;
+      try {
+        const day = ROUTINE_DAYS[state.selectedDayIndex];
+        const ex = day && !day.isRest ? day.exercises[state.currentExerciseIdx] : null;
+        const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+        const s = String(secondsLeft % 60).padStart(2, "0");
+
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: `Descanso ${m}:${s} · ${state.activeUser}`,
+          artist: ex ? ex.name : "ChikiTrack",
+          album: day ? day.name : "Rutina"
+        });
+        navigator.mediaSession.playbackState = restPaused ? "paused" : "playing";
+        navigator.mediaSession.setActionHandler("pause", () => window.togglePauseRestTimer());
+        navigator.mediaSession.setActionHandler("play", () => window.togglePauseRestTimer());
+        navigator.mediaSession.setActionHandler("nexttrack", () => window.stopRestTimer());
+      } catch (_) {}
+    }
+
+    function tickRestTimer() {
+      const left = getRestSecondsLeft();
+      if (left <= 0) {
+        window.stopRestTimer(true);
+        return;
+      }
+      updateRestDisplay(left);
+      syncMediaSession(left);
+    }
 
     function playSoftChime() {
       try {
@@ -1915,54 +1952,73 @@
     }
 
     window.startRestTimer = function(seconds = 90) {
-      restSeconds = seconds;
       restPaused = false;
+      restEndTimestamp = Date.now() + seconds * 1000;
+      restRemainingWhenPaused = seconds;
+
       document.getElementById("rest-island").classList.remove("hidden");
       document.getElementById("btn-rest-toggle").textContent = "Pausa";
       document.getElementById("rest-status-label").textContent = "Descanso activo";
       document.getElementById("rest-pulse-dot").classList.add("animate-ping");
-      updateRestDisplay();
 
       if (restInterval) clearInterval(restInterval);
-      restInterval = setInterval(() => {
-        if (restPaused) return;
-        restSeconds--;
-        if (restSeconds <= 0) {
-          clearInterval(restInterval);
-          restInterval = null;
-          playSoftChime();
-          document.getElementById("rest-island").classList.add("hidden");
-          window.showToast("¡Descanso terminado! Siguiente serie");
-        } else {
-          updateRestDisplay();
-        }
-      }, 1000);
+      tickRestTimer();
+      restInterval = setInterval(tickRestTimer, 500);
     };
 
     window.togglePauseRestTimer = function() {
-      restPaused = !restPaused;
-      document.getElementById("btn-rest-toggle").textContent = restPaused ? "Reanudar" : "Pausa";
-      document.getElementById("rest-status-label").textContent = restPaused ? "En pausa" : "Descanso activo";
-      document.getElementById("rest-pulse-dot").classList.toggle("animate-ping", !restPaused);
+      if (!restEndTimestamp && !restPaused) return;
+      if (!restPaused) {
+        restRemainingWhenPaused = getRestSecondsLeft();
+        restPaused = true;
+        document.getElementById("btn-rest-toggle").textContent = "Reanudar";
+        document.getElementById("rest-status-label").textContent = "En pausa";
+        document.getElementById("rest-pulse-dot").classList.remove("animate-ping");
+      } else {
+        restEndTimestamp = Date.now() + restRemainingWhenPaused * 1000;
+        restPaused = false;
+        document.getElementById("btn-rest-toggle").textContent = "Pausa";
+        document.getElementById("rest-status-label").textContent = "Descanso activo";
+        document.getElementById("rest-pulse-dot").classList.add("animate-ping");
+      }
+      tickRestTimer();
     };
 
     window.addRestSeconds = function(extra) {
-      restSeconds += extra;
-      updateRestDisplay();
+      if (restPaused) {
+        restRemainingWhenPaused = Math.max(0, restRemainingWhenPaused + extra);
+      } else if (restEndTimestamp) {
+        restEndTimestamp += extra * 1000;
+      }
+      tickRestTimer();
     };
 
-    window.stopRestTimer = function() {
+    window.stopRestTimer = function(completed = false) {
       if (restInterval) clearInterval(restInterval);
       restInterval = null;
+      restEndTimestamp = null;
       restPaused = false;
       document.getElementById("rest-island").classList.add("hidden");
+      if ("mediaSession" in navigator) {
+        try { navigator.mediaSession.playbackState = "none"; } catch (_) {}
+      }
+      if (completed) {
+        playSoftChime();
+        window.showToast("¡Descanso terminado! Siguiente serie");
+      }
     };
 
-    function updateRestDisplay() {
-      const m = String(Math.floor(restSeconds / 60)).padStart(2, "0");
-      const s = String(restSeconds % 60).padStart(2, "0");
+    function updateRestDisplay(seconds = getRestSecondsLeft()) {
+      const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const s = String(seconds % 60).padStart(2, "0");
       document.getElementById("rest-timer-display").textContent = `${m}:${s}`;
     }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && restEndTimestamp && !restPaused) {
+        tickRestTimer();
+      }
+    });
 
     // =========================================================================
     // 9. RENDERIZADO DE UI
