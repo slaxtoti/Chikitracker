@@ -175,8 +175,15 @@
       border-radius: 9999px;
       pointer-events: none;
       z-index: 0;
-      transition: transform 320ms cubic-bezier(0.2, 0.9, 0.3, 1), width 320ms cubic-bezier(0.2, 0.9, 0.3, 1), background-color 280ms ease, box-shadow 280ms ease;
-      will-change: transform, width;
+      transition: transform 240ms cubic-bezier(0.2, 0.9, 0.3, 1), width 240ms cubic-bezier(0.2, 0.9, 0.3, 1), opacity 180ms ease, background-color 280ms ease, box-shadow 280ms ease;
+      will-change: transform, width, opacity;
+    }
+    .exercise-media-frame {
+      background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.88) 76%);
+    }
+    .exercise-media-img {
+      mix-blend-mode: lighten;
+      filter: contrast(1.04);
     }
     @media (prefers-reduced-motion: reduce) {
       .seg-pill-thumb, .day-pill-thumb, .step-pill-thumb { transition: none; }
@@ -228,7 +235,7 @@
   </div>
 
   <!-- Toast de Notificación -->
-  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-2">
+  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-2">
     <div id="toast-box" class="liquid-pill-bar text-white text-xs font-semibold px-4 py-2.5 rounded-full flex items-center gap-2">
       <span id="toast-dot" class="w-2 h-2 rounded-full accent-bg"></span>
       <span id="toast-msg">Listo</span>
@@ -236,7 +243,7 @@
   </div>
 
   <!-- Contenedor Principal -->
-  <div class="max-w-xl mx-auto px-4 pt-4 pb-40">
+  <div class="max-w-xl mx-auto px-4 pt-4 pb-48">
 
     <!-- Header Liquid Glass -->
     <header class="flex items-center justify-between gap-2 mb-4 liquid-pill-bar rounded-[26px] px-3 py-2.5">
@@ -261,7 +268,7 @@
 
       <div class="flex items-center gap-1.5 shrink-0">
 
-        <div id="user-toggle-track" class="seg-pill-track relative grid grid-cols-2 items-center bg-black/45 p-1 rounded-full border border-white/10 min-w-[144px] h-9">
+        <div id="user-toggle-track" class="seg-pill-track relative grid grid-cols-2 items-center bg-black/45 p-1 rounded-full border border-white/10 w-[148px] h-9">
           <div id="user-pill-thumb" class="seg-pill-thumb bg-[#6E7BFF]" aria-hidden="true"></div>
           <button id="btn-user-santi" type="button" onclick="window.switchUser('Santi')"
             class="relative z-10 h-full px-3 rounded-full text-xs font-bold text-white transition-colors flex items-center justify-center whitespace-nowrap leading-none">
@@ -1257,11 +1264,23 @@
       if (Math.abs(prev.x - targetX) < 0.5 && Math.abs(prev.w - targetW) < 0.5) {
         thumb.style.width = `${targetW}px`;
         thumb.style.transform = `${yPrefix}translateX(${targetX}px)`;
+        thumb.style.opacity = "1";
         return;
       }
 
-      thumb.style.width = `${targetW}px`;
-      thumb.style.transform = `${yPrefix}translateX(${targetX}px)`;
+      const isLongJump = thumbId === "step-pill-thumb" && Math.abs(prev.x - targetX) > 96;
+      if (isLongJump) {
+        thumb.style.opacity = "0.35";
+        requestAnimationFrame(() => {
+          thumb.style.width = `${targetW}px`;
+          thumb.style.transform = `${yPrefix}translateX(${targetX}px)`;
+          thumb.style.opacity = "1";
+        });
+      } else {
+        thumb.style.opacity = "1";
+        thumb.style.width = `${targetW}px`;
+        thumb.style.transform = `${yPrefix}translateX(${targetX}px)`;
+      }
       pillMemory[thumbId] = { x: targetX, w: targetW, scopeKey };
     }
 
@@ -1346,9 +1365,9 @@
 
       let photoSlotHtml = "";
       if (confirmedPhotoUrl) {
-        photoSlotHtml = `<div class="aspect-square w-full max-w-[360px] mx-auto bg-black/60 rounded-3xl border border-white/10 overflow-hidden relative flex items-center justify-center select-none"><img src="${confirmedPhotoUrl}" alt="${activeTitle}" class="w-full h-full object-contain bg-black pointer-events-none" /><div class="absolute bottom-3 left-3 liquid-pill-bar px-3 py-1 rounded-full flex items-center gap-1.5 text-[10px] font-bold text-white/90"><span>Imagen confirmada y bloqueada</span></div></div>`;
+        photoSlotHtml = `<div class="aspect-square w-full max-w-[360px] mx-auto exercise-media-frame rounded-3xl border border-white/10 overflow-hidden relative flex items-center justify-center select-none"><img src="${confirmedPhotoUrl}" alt="${activeTitle}" class="w-full h-full object-contain exercise-media-img pointer-events-none" /><div class="absolute bottom-3 left-3 liquid-pill-bar px-3 py-1 rounded-full flex items-center gap-1.5 text-[10px] font-bold text-white/90"><span>Imagen confirmada y bloqueada</span></div></div>`;
       } else if (pendingPhoto) {
-        photoSlotHtml = `<div class="aspect-square w-full max-w-[360px] mx-auto bg-black/60 rounded-3xl border-2 accent-border overflow-hidden relative flex items-center justify-center"><img src="${pendingPhoto.previewUrl}" alt="Vista previa" class="w-full h-full object-contain bg-black" /><div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/95 to-transparent flex items-center justify-center gap-2"><button type="button" onclick="window.cancelPendingImage('${mediaKey}')" class="px-3.5 py-2 rounded-full bg-white/15 text-white text-xs font-bold">Cancelar</button><button type="button" onclick="window.confirmPendingImage('${mediaKey}')" class="px-4 py-2 rounded-full accent-bg text-white text-xs font-extrabold">Confirmar imagen</button></div></div>`;
+        photoSlotHtml = `<div class="aspect-square w-full max-w-[360px] mx-auto exercise-media-frame rounded-3xl border-2 accent-border overflow-hidden relative flex items-center justify-center"><img src="${pendingPhoto.previewUrl}" alt="Vista previa" class="w-full h-full object-contain exercise-media-img" /><div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/95 to-transparent flex items-center justify-center gap-2"><button type="button" onclick="window.cancelPendingImage('${mediaKey}')" class="px-3.5 py-2 rounded-full bg-white/15 text-white text-xs font-bold">Cancelar</button><button type="button" onclick="window.confirmPendingImage('${mediaKey}')" class="px-4 py-2 rounded-full accent-bg text-white text-xs font-extrabold">Confirmar imagen</button></div></div>`;
       } else {
         photoSlotHtml = `<div ondragover="window.handleDropzoneDragOver(event, this)" ondragleave="window.handleDropzoneDragLeave(event, this)" ondrop="window.handleDropzoneDrop(event, '${mediaKey}', this)" class="aspect-square w-full max-w-[360px] mx-auto glass-sub rounded-3xl border-2 border-dashed border-white/15 flex items-center justify-center p-6 text-center"><div class="space-y-3"><p class="text-xs font-bold text-white">${activeTitle}</p><label class="accent-bg text-white font-bold text-xs px-4 py-2.5 rounded-full cursor-pointer inline-block"><span>Seleccionar imagen (1:1)</span><input type="file" accept="image/*" class="hidden" onchange="window.handleCustomImageUpload('${mediaKey}', this)" /></label></div></div>`;
       }
