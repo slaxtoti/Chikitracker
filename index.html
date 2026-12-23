@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ChikiTrack · Rutina Semanal Santi & Chikis</title>
+  <title>ChikiTracker · Rutina Semanal Santi & Chikis</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='g' cx='0%25' cy='0%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%236E7BFF'/%3E%3Cstop offset='100%25' stop-color='%23000000' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='r' cx='100%25' cy='100%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23FF453A'/%3E%3Cstop offset='100%25' stop-color='%23000000' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='24' height='24' fill='%23000000'/%3E%3Crect width='24' height='24' fill='url(%23g)'/%3E%3Crect width='24' height='24' fill='url(%23r)'/%3E%3Cpath d='M6.5 10.5c-.8 0-1.5.7-1.5 1.5s.7 1.5 1.5 1.5H7v2.5c0 .8.7 1.5 1.5 1.5h1c.8 0 1.5-.7 1.5-1.5V13h2v3c0 .8.7 1.5 1.5 1.5h1c.8 0 1.5-.7 1.5-1.5V13h.5c.8 0 1.5-.7 1.5-1.5s-.7-1.5-1.5-1.5H17V8c0-.8-.7-1.5-1.5-1.5h-1C13.7 6.5 13 7.2 13 8v3h-2V8c0-.8-.7-1.5-1.5-1.5h-1C7.7 6.5 7 7.2 7 8v2.5h-.5z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -112,6 +112,33 @@
       .celebrate-pop, .celebrate-burst span { animation: none; }
     }
 
+
+    .nav-indicator {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 6px;
+      width: calc(50% - 6px);
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transform: translateX(0%);
+      transition: transform 360ms cubic-bezier(0.22, 1.25, 0.36, 1), background-color 240ms ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes viewFadeSlideIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .view-enter {
+      animation: viewFadeSlideIn 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-indicator, .view-enter { transition: none; animation: none; }
+    }
+
     .dropzone-active {
       border-color: var(--accent) !important;
       background-color: var(--accent-soft) !important;
@@ -134,7 +161,7 @@
       </div>
 
       <div class="space-y-1.5">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-[#8E8E93]">ChikiTrack · Confirmación cada 12h</span>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-[#8E8E93]">ChikiTracker · Confirmación cada 12h</span>
         <h2 id="gate-title" class="text-2xl font-extrabold text-white tracking-tight">¿Quién va a entrenar?</h2>
         <p class="text-xs text-[#A1A1A6] leading-relaxed">Confirma tu perfil para las próximas <strong class="text-white">12 horas</strong>.</p>
       </div>
@@ -182,7 +209,7 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-lg font-bold tracking-tight text-white leading-none truncate">ChikiTrack</h1>
+            <h1 class="text-lg font-bold tracking-tight text-white leading-none truncate">ChikiTracker</h1>
             <span id="sync-dot" class="w-2 h-2 rounded-full bg-[#6E7BFF] shrink-0" title="Estado de sincronización"></span>
           </div>
           <p id="sync-label" class="text-[11px] text-[#A1A1A6] mt-0.5 font-medium truncate">Sincronizando sala compartida...</p>
@@ -190,18 +217,6 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btn-fullscreen" type="button" onclick="window.toggleFullscreenMode()"
-          class="w-9 h-9 rounded-full glass-sub hover:border-white/25 text-white/85 hover:text-white flex items-center justify-center transition active:scale-95"
-          title="Pantalla completa" aria-label="Activar o desactivar pantalla completa" aria-pressed="false">
-          <svg id="icon-fs-expand" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M16 3h3a2 2 0 0 1 2 2v3" />
-            <path d="M8 21H5a2 2 0 0 1-2-2v-3" /><path d="M16 21h3a2 2 0 0 0 2-2v-3" />
-          </svg>
-          <svg id="icon-fs-compress" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 14h6v6" /><path d="M20 10h-6V4" />
-            <path d="M14 10l7-7" /><path d="M3 21l7-7" />
-          </svg>
-        </button>
 
         <div class="bg-black/45 p-1 rounded-full border border-white/10 flex items-center">
           <button id="btn-user-santi" type="button" onclick="window.switchUser('Santi')"
@@ -409,9 +424,10 @@
 
   <!-- Navegación Inferior Flotante Liquid Glass (Rutina / Progreso) -->
   <footer class="fixed bottom-3 inset-x-0 z-30 px-4 pointer-events-none">
-    <div class="max-w-xs mx-auto grid grid-cols-2 h-16 liquid-pill-bar rounded-full px-1.5 pointer-events-auto">
+    <div class="relative max-w-xs mx-auto grid grid-cols-2 h-16 liquid-pill-bar rounded-full p-1.5 pointer-events-auto">
+      <div id="tab-indicator" class="nav-indicator" aria-hidden="true"></div>
       <button id="tab-workout" type="button" onclick="window.switchTab('workout')"
-        class="flex flex-col items-center justify-center gap-0.5 rounded-full accent-text bg-white/10 transition">
+        class="relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-full accent-text transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
         </svg>
@@ -419,7 +435,7 @@
       </button>
 
       <button id="tab-progress" type="button" onclick="window.switchTab('progress')"
-        class="flex flex-col items-center justify-center gap-0.5 rounded-full text-[#A1A1A6] transition">
+        class="relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-full text-[#A1A1A6] transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
         </svg>
@@ -947,35 +963,6 @@
       });
     })();
 
-    function isFullscreenActive() { return Boolean(document.fullscreenElement || document.webkitFullscreenElement); }
-    function syncFullscreenButtonUI() {
-      const active = isFullscreenActive();
-      const btn = document.getElementById("btn-fullscreen");
-      const expandIcon = document.getElementById("icon-fs-expand");
-      const compressIcon = document.getElementById("icon-fs-compress");
-      if (btn) {
-        btn.setAttribute("aria-pressed", String(active));
-        btn.classList.toggle("accent-border", active);
-        btn.classList.toggle("accent-text", active);
-      }
-      if (expandIcon) expandIcon.classList.toggle("hidden", active);
-      if (compressIcon) compressIcon.classList.toggle("hidden", !active);
-    }
-
-    window.toggleFullscreenMode = async function() {
-      try {
-        if (!isFullscreenActive()) {
-          const rootEl = document.documentElement;
-          if (rootEl.requestFullscreen) await rootEl.requestFullscreen({ navigationUI: "hide" }).catch(() => rootEl.requestFullscreen());
-          else if (rootEl.webkitRequestFullscreen) rootEl.webkitRequestFullscreen();
-        } else if (document.exitFullscreen) await document.exitFullscreen();
-        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-      } catch (_) {}
-      finally { syncFullscreenButtonUI(); }
-    };
-    document.addEventListener("fullscreenchange", syncFullscreenButtonUI);
-    document.addEventListener("webkitfullscreenchange", syncFullscreenButtonUI);
-
     let toastTimer = null;
     window.showToast = function(msg) {
       const container = document.getElementById("toast-container");
@@ -1007,15 +994,28 @@
       else window.renderAll();
     };
 
+    function syncTabIndicator(tab) {
+      const indicator = document.getElementById("tab-indicator");
+      if (!indicator) return;
+      indicator.style.transform = tab === "progress" ? "translateX(100%)" : "translateX(0%)";
+    }
+
     window.switchTab = function(tab) {
       state.activeTab = tab;
-      document.getElementById("view-workout").classList.toggle("hidden", tab !== "workout");
-      document.getElementById("view-progress").classList.toggle("hidden", tab !== "progress");
+      const workoutView = document.getElementById("view-workout");
+      const progressView = document.getElementById("view-progress");
+      workoutView.classList.toggle("hidden", tab !== "workout");
+      progressView.classList.toggle("hidden", tab !== "progress");
+      const activeView = tab === "workout" ? workoutView : progressView;
+      activeView.classList.remove("view-enter");
+      void activeView.offsetWidth;
+      activeView.classList.add("view-enter");
 
       ["workout", "progress"].forEach(t => {
         const el = document.getElementById(`tab-${t}`);
-        if (el) el.className = `flex flex-col items-center justify-center gap-0.5 rounded-full transition ${tab === t ? "accent-text bg-white/10" : "text-[#A1A1A6]"}`;
+        if (el) el.className = `relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-full transition ${tab === t ? "accent-text" : "text-[#A1A1A6]"}`;
       });
+      syncTabIndicator(tab);
       window.renderAll();
     };
 
@@ -1182,7 +1182,6 @@
 
     window.renderAll = function() {
       renderUserHeader();
-      syncFullscreenButtonUI();
       renderDaySelector();
       if (state.activeTab === "workout") renderWorkoutView();
       else renderProgressView();
