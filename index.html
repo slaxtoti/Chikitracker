@@ -149,11 +149,11 @@
       position: absolute;
       top: 4px;
       bottom: 4px;
-      left: 4px;
+      left: 0;
       border-radius: 9999px;
       pointer-events: none;
       z-index: 0;
-      transition: transform 380ms cubic-bezier(0.22, 1.25, 0.36, 1), width 380ms cubic-bezier(0.22, 1.25, 0.36, 1), background-color 260ms ease, box-shadow 260ms ease;
+      transition: transform 340ms cubic-bezier(0.2, 0.9, 0.3, 1), width 340ms cubic-bezier(0.2, 0.9, 0.3, 1), background-color 280ms ease, box-shadow 280ms ease;
       will-change: transform, width;
     }
     .day-pill-thumb {
@@ -164,7 +164,7 @@
       border-radius: 9999px;
       pointer-events: none;
       z-index: 0;
-      transition: transform 420ms cubic-bezier(0.22, 1.18, 0.36, 1), width 420ms cubic-bezier(0.22, 1.18, 0.36, 1), box-shadow 260ms ease;
+      transition: transform 340ms cubic-bezier(0.2, 0.9, 0.3, 1), width 340ms cubic-bezier(0.2, 0.9, 0.3, 1), background-color 280ms ease, box-shadow 280ms ease;
       will-change: transform, width;
     }
     .step-pill-thumb {
@@ -175,7 +175,7 @@
       border-radius: 9999px;
       pointer-events: none;
       z-index: 0;
-      transition: transform 420ms cubic-bezier(0.22, 1.18, 0.36, 1), width 420ms cubic-bezier(0.22, 1.18, 0.36, 1), box-shadow 260ms ease;
+      transition: transform 320ms cubic-bezier(0.2, 0.9, 0.3, 1), width 320ms cubic-bezier(0.2, 0.9, 0.3, 1), background-color 280ms ease, box-shadow 280ms ease;
       will-change: transform, width;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -1233,28 +1233,31 @@
 
     const pillMemory = {};
 
-    function syncPillThumb(trackId, thumbId, activeBtn, isCenteredY = false) {
+    function syncPillThumb(trackId, thumbId, activeBtn, isCenteredY = false, scopeKey = "") {
       const track = document.getElementById(trackId);
       const thumb = document.getElementById(thumbId);
       if (!track || !thumb || !activeBtn) return;
       const trackRect = track.getBoundingClientRect();
       const btnRect = activeBtn.getBoundingClientRect();
       if (!trackRect.width || !btnRect.width) return;
-      const targetX = btnRect.left - trackRect.left;
-      const targetW = btnRect.width;
+      const targetX = activeBtn.offsetLeft;
+      const targetW = activeBtn.offsetWidth;
+      const memKey = scopeKey ? `${thumbId}:${scopeKey}` : thumbId;
       const prev = pillMemory[thumbId];
       const yPrefix = isCenteredY ? "translateY(-50%) " : "";
 
-      if (!prev) {
-        // Animate smoothly from a slight inset origin on first paint (e.g., Monday / Step 1)
-        const startX = Math.max(0, targetX - 18);
+      if (!prev || prev.scopeKey !== scopeKey) {
+        // Snap cleanly without dragging across unrelated days/exercises when context changes
         thumb.style.transition = "none";
-        thumb.style.width = `${Math.max(24, targetW * 0.82)}px`;
-        thumb.style.transform = `${yPrefix}translateX(${startX}px)`;
+        thumb.style.width = `${targetW}px`;
+        thumb.style.transform = `${yPrefix}translateX(${targetX}px)`;
         void thumb.offsetWidth;
         thumb.style.transition = "";
-      } else if (Math.abs(prev.x - targetX) < 0.5 && Math.abs(prev.w - targetW) < 0.5) {
-        // Keep exact position without re-triggering a glitchy slide
+        pillMemory[thumbId] = { x: targetX, w: targetW, scopeKey };
+        return;
+      }
+
+      if (Math.abs(prev.x - targetX) < 0.5 && Math.abs(prev.w - targetW) < 0.5) {
         thumb.style.width = `${targetW}px`;
         thumb.style.transform = `${yPrefix}translateX(${targetX}px)`;
         return;
@@ -1262,7 +1265,7 @@
 
       thumb.style.width = `${targetW}px`;
       thumb.style.transform = `${yPrefix}translateX(${targetX}px)`;
-      pillMemory[thumbId] = { x: targetX, w: targetW };
+      pillMemory[thumbId] = { x: targetX, w: targetW, scopeKey };
     }
 
     function renderUserHeader() {
@@ -1277,7 +1280,7 @@
         thumb.style.backgroundColor = isSanti ? "#6E7BFF" : "#FF453A";
         thumb.style.boxShadow = isSanti ? "0 4px 14px rgba(110, 123, 255, 0.45)" : "0 4px 14px rgba(255, 69, 58, 0.45)";
       }
-      requestAnimationFrame(() => syncPillThumb("user-toggle-track", "user-pill-thumb", isSanti ? btnS : btnC, false));
+      requestAnimationFrame(() => syncPillThumb("user-toggle-track", "user-pill-thumb", isSanti ? btnS : btnC, false, "user"));
     }
 
     function renderDaySelector() {
@@ -1292,7 +1295,7 @@
       }).join("");
       requestAnimationFrame(() => {
         const activeBtn = container.querySelector(`[data-day-idx="${state.selectedDayIndex}"]`);
-        syncPillThumb("day-pills", "day-pill-thumb", activeBtn, false);
+        syncPillThumb("day-pills", "day-pill-thumb", activeBtn, false, "week");
       });
     }
 
@@ -1331,7 +1334,7 @@
       }).join("");
       requestAnimationFrame(() => {
         const activeStep = stepContainer.querySelector(`[data-step-idx="${state.currentExerciseIdx}"]`);
-        syncPillThumb("exercise-step-pills", "step-pill-thumb", activeStep, true);
+        syncPillThumb("exercise-step-pills", "step-pill-thumb", activeStep, true, `day-${day.id}`);
       });
 
       const ex = day.exercises[state.currentExerciseIdx];
