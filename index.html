@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>ChikiTrack · Rutina Semanal Santi & Chikis</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='g' cx='0%25' cy='0%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%2330D158'/%3E%3Cstop offset='100%25' stop-color='%23000000' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='r' cx='100%25' cy='100%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23FF453A'/%3E%3Cstop offset='100%25' stop-color='%23000000' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='24' height='24' fill='%23000000'/%3E%3Crect width='24' height='24' fill='url(%23g)'/%3E%3Crect width='24' height='24' fill='url(%23r)'/%3E%3Cpath d='M6.5 10.5c-.8 0-1.5.7-1.5 1.5s.7 1.5 1.5 1.5H7v2.5c0 .8.7 1.5 1.5 1.5h1c.8 0 1.5-.7 1.5-1.5V13h2v3c0 .8.7 1.5 1.5 1.5h1c.8 0 1.5-.7 1.5-1.5V13h.5c.8 0 1.5-.7 1.5-1.5s-.7-1.5-1.5-1.5H17V8c0-.8-.7-1.5-1.5-1.5h-1C13.7 6.5 13 7.2 13 8v3h-2V8c0-.8-.7-1.5-1.5-1.5h-1C7.7 6.5 7 7.2 7 8v2.5h-.5z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='g' cx='0%25' cy='0%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%236E7BFF'/%3E%3Cstop offset='100%25' stop-color='%23000000' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='r' cx='100%25' cy='100%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23FF453A'/%3E%3Cstop offset='100%25' stop-color='%23000000' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='24' height='24' fill='%23000000'/%3E%3Crect width='24' height='24' fill='url(%23g)'/%3E%3Crect width='24' height='24' fill='url(%23r)'/%3E%3Cpath d='M6.5 10.5c-.8 0-1.5.7-1.5 1.5s.7 1.5 1.5 1.5H7v2.5c0 .8.7 1.5 1.5 1.5h1c.8 0 1.5-.7 1.5-1.5V13h2v3c0 .8.7 1.5 1.5 1.5h1c.8 0 1.5-.7 1.5-1.5V13h.5c.8 0 1.5-.7 1.5-1.5s-.7-1.5-1.5-1.5H17V8c0-.8-.7-1.5-1.5-1.5h-1C13.7 6.5 13 7.2 13 8v3h-2V8c0-.8-.7-1.5-1.5-1.5h-1C7.7 6.5 7 7.2 7 8v2.5h-.5z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,10 +12,13 @@
 
   <style>
     :root {
-      --accent: #30D158;
-      --accent-soft: rgba(48, 209, 88, 0.15);
-      --accent-border: rgba(48, 209, 88, 0.35);
-      --accent-glow: rgba(48, 209, 88, 0.28);
+      --accent: #6E7BFF;
+      --accent-soft: rgba(110, 123, 255, 0.16);
+      --accent-border: rgba(110, 123, 255, 0.42);
+      --accent-glow: rgba(110, 123, 255, 0.34);
+      --lg-surface: rgba(28, 28, 34, 0.66);
+      --lg-sub: rgba(44, 44, 54, 0.58);
+      --lg-highlight: rgba(255, 255, 255, 0.18);
     }
 
     html, body {
@@ -32,45 +35,65 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #000000;
+      background-color: #05060A;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 15% -5%, var(--accent-soft), transparent 65%),
+        radial-gradient(ellipse 65% 40% at 92% 12%, rgba(110, 123, 255, 0.08), transparent 60%);
       color: #F5F5F7;
       margin: 0;
       padding: 0;
       overflow-x: hidden;
     }
 
-    .accent-bg { background-color: var(--accent); }
+    .accent-bg {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #ffffff 8%), var(--accent));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
     .accent-text { color: var(--accent); }
     .accent-soft-bg { background-color: var(--accent-soft); }
     .accent-border { border-color: var(--accent-border); }
-    .accent-shadow { box-shadow: 0 8px 24px -4px var(--accent-glow); }
+    .accent-shadow { box-shadow: 0 10px 28px -6px var(--accent-glow); }
 
+    /* Liquid Glass (WWDC 2025 #356) */
     .glass-card {
-      background: #1C1C1E;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      background: var(--lg-surface);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        inset 0 1px 0 var(--lg-highlight),
+        0 14px 36px -12px rgba(0, 0, 0, 0.65);
     }
 
     .glass-sub {
-      background: #2C2C2E;
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: var(--lg-sub);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .liquid-pill-bar {
+      background: rgba(22, 22, 28, 0.72);
+      backdrop-filter: blur(32px) saturate(175%);
+      -webkit-backdrop-filter: blur(32px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 18px 42px -10px rgba(0, 0, 0, 0.78);
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    @keyframes pulseSoft {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
-    }
-    .animate-pulse-soft { animation: pulseSoft 2s infinite ease-in-out; }
-
     .celebrate-glow {
       position: absolute; inset: -40% -20% auto -20%; height: 70%;
       background: radial-gradient(closest-side, var(--accent-glow), transparent);
-      opacity: 0.55; pointer-events: none;
+      opacity: 0.65; pointer-events: none;
     }
     @keyframes celebratePop {
-      0% { transform: scale(0.9); opacity: 0; }
+      0% { transform: scale(0.92); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
     .celebrate-pop { animation: celebratePop 320ms cubic-bezier(.2,.9,.3,1.2) both; }
@@ -93,33 +116,14 @@
       border-color: var(--accent) !important;
       background-color: var(--accent-soft) !important;
     }
-
-    input[type="range"].audio-seek {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 5px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.14);
-      outline: none;
-    }
-    input[type="range"].audio-seek::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 14px;
-      height: 14px;
-      border-radius: 9999px;
-      background: var(--accent);
-      cursor: pointer;
-    }
   </style>
 </head>
-<body class="bg-black text-[#F5F5F7] min-h-screen antialiased selection:bg-white/20">
+<body class="bg-[#05060A] text-[#F5F5F7] min-h-screen antialiased selection:bg-white/20">
 
-  <!-- Modal Inicial: Selector de Perfil (Vigencia 12 horas) -->
-  <div id="profile-gate-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-xl px-5" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-    <div class="w-full max-w-sm glass-card rounded-3xl p-6 text-center space-y-6 celebrate-pop shadow-2xl">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-white">
+  <!-- Confirmación de Perfil cada 12 horas: Santi o Chikis -->
+  <div id="profile-gate-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-2xl px-5" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="w-full max-w-sm glass-card rounded-[32px] p-6 text-center space-y-6 celebrate-pop shadow-2xl">
+      <div class="w-14 h-14 mx-auto rounded-2xl glass-sub flex items-center justify-center text-white">
         <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="7.5" y1="12" x2="16.5" y2="12" />
           <rect x="4.5" y="7" width="3" height="10" rx="1" />
@@ -130,24 +134,24 @@
       </div>
 
       <div class="space-y-1.5">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-[#8E8E93]">ChikiTrack</span>
-        <h2 id="gate-title" class="text-2xl font-extrabold text-white tracking-tight">¿Quién entra hoy?</h2>
-        <p class="text-xs text-[#A1A1A6] leading-relaxed">Tu elección quedará activa durante las próximas <strong class="text-white">12 horas</strong>.</p>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-[#8E8E93]">ChikiTrack · Confirmación cada 12h</span>
+        <h2 id="gate-title" class="text-2xl font-extrabold text-white tracking-tight">¿Quién va a entrenar?</h2>
+        <p class="text-xs text-[#A1A1A6] leading-relaxed">Confirma tu perfil para las próximas <strong class="text-white">12 horas</strong>.</p>
       </div>
 
       <div class="grid grid-cols-2 gap-3">
         <button type="button" onclick="window.confirmInitialProfile('Santi')"
-          class="group glass-sub hover:bg-[#30D158]/15 border border-white/10 hover:border-[#30D158]/50 rounded-3xl p-5 flex flex-col items-center justify-center gap-2.5 transition-all active:scale-95">
-          <div class="w-12 h-12 rounded-2xl bg-[#30D158] text-black font-extrabold text-lg flex items-center justify-center shadow-lg">S</div>
-          <span class="text-base font-extrabold text-white group-hover:text-[#30D158] transition">Santi</span>
-          <span class="text-[10px] font-semibold text-[#8E8E93]">Perfil Verde</span>
+          class="group glass-sub hover:bg-[#6E7BFF]/20 border border-white/10 hover:border-[#6E7BFF]/55 rounded-3xl p-5 flex flex-col items-center justify-center gap-2.5 transition-all active:scale-95">
+          <div class="w-12 h-12 rounded-2xl bg-[#6E7BFF] text-white font-extrabold text-lg flex items-center justify-center shadow-lg">S</div>
+          <span class="text-base font-extrabold text-white group-hover:text-[#6E7BFF] transition">Santi</span>
+          <span class="text-[10px] font-semibold text-[#8E8E93]">Morado azulado</span>
         </button>
 
         <button type="button" onclick="window.confirmInitialProfile('Chikis')"
-          class="group glass-sub hover:bg-[#FF453A]/15 border border-white/10 hover:border-[#FF453A]/50 rounded-3xl p-5 flex flex-col items-center justify-center gap-2.5 transition-all active:scale-95">
+          class="group glass-sub hover:bg-[#FF453A]/20 border border-white/10 hover:border-[#FF453A]/55 rounded-3xl p-5 flex flex-col items-center justify-center gap-2.5 transition-all active:scale-95">
           <div class="w-12 h-12 rounded-2xl bg-[#FF453A] text-white font-extrabold text-lg flex items-center justify-center shadow-lg">C</div>
           <span class="text-base font-extrabold text-white group-hover:text-[#FF453A] transition">Chikis</span>
-          <span class="text-[10px] font-semibold text-[#8E8E93]">Perfil Rojo</span>
+          <span class="text-[10px] font-semibold text-[#8E8E93]">Rojo</span>
         </button>
       </div>
     </div>
@@ -155,22 +159,19 @@
 
   <!-- Toast de Notificación -->
   <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-2">
-    <div id="toast-box" class="bg-[#2C2C2E]/95 backdrop-blur-xl border border-white/15 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2">
+    <div id="toast-box" class="liquid-pill-bar text-white text-xs font-semibold px-4 py-2.5 rounded-full flex items-center gap-2">
       <span id="toast-dot" class="w-2 h-2 rounded-full accent-bg"></span>
       <span id="toast-msg">Listo</span>
     </div>
   </div>
 
-  <!-- Elemento de Audio Compartido -->
-  <audio id="shared-audio-el" preload="metadata" crossorigin="anonymous"></audio>
-
   <!-- Contenedor Principal -->
-  <div class="max-w-xl mx-auto px-4 pt-4 pb-32">
+  <div class="max-w-xl mx-auto px-4 pt-4 pb-36">
 
-    <!-- Header Minimalista -->
-    <header class="flex items-center justify-between gap-2 mb-4">
+    <!-- Header Liquid Glass -->
+    <header class="flex items-center justify-between gap-2 mb-4 liquid-pill-bar rounded-[26px] px-3 py-2.5">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div id="brand-badge" class="w-10 h-10 rounded-2xl accent-bg flex items-center justify-center text-black shadow-lg transition-colors duration-300 shrink-0">
+        <div id="brand-badge" class="w-10 h-10 rounded-2xl accent-bg flex items-center justify-center text-white shadow-lg transition-colors duration-300 shrink-0">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="7.5" y1="12" x2="16.5" y2="12" />
             <rect x="4.5" y="7" width="3" height="10" rx="1" />
@@ -182,15 +183,15 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-lg font-bold tracking-tight text-white leading-none truncate">ChikiTrack</h1>
-            <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="Estado de sincronización"></span>
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-[#6E7BFF] shrink-0" title="Estado de sincronización"></span>
           </div>
-          <p id="sync-label" class="text-[11px] text-[#8E8E93] mt-0.5 font-medium truncate">Sincronizando sala compartida...</p>
+          <p id="sync-label" class="text-[11px] text-[#A1A1A6] mt-0.5 font-medium truncate">Sincronizando sala compartida...</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
         <button id="btn-fullscreen" type="button" onclick="window.toggleFullscreenMode()"
-          class="w-9 h-9 rounded-full bg-[#1C1C1E] border border-white/10 hover:border-white/25 text-white/85 hover:text-white flex items-center justify-center transition active:scale-95"
+          class="w-9 h-9 rounded-full glass-sub hover:border-white/25 text-white/85 hover:text-white flex items-center justify-center transition active:scale-95"
           title="Pantalla completa" aria-label="Activar o desactivar pantalla completa" aria-pressed="false">
           <svg id="icon-fs-expand" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M16 3h3a2 2 0 0 1 2 2v3" />
@@ -202,13 +203,13 @@
           </svg>
         </button>
 
-        <div class="bg-[#1C1C1E] p-1 rounded-full border border-white/10 flex items-center">
+        <div class="bg-black/45 p-1 rounded-full border border-white/10 flex items-center">
           <button id="btn-user-santi" type="button" onclick="window.switchUser('Santi')"
-            class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#30D158] text-black transition-all flex items-center gap-1.5">
+            class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#6E7BFF] text-white transition-all flex items-center gap-1.5">
             <span>Santi</span>
           </button>
           <button id="btn-user-chikis" type="button" onclick="window.switchUser('Chikis')"
-            class="px-3 py-1.5 rounded-full text-xs font-semibold text-[#8E8E93] hover:text-white transition-all flex items-center gap-1.5">
+            class="px-3 py-1.5 rounded-full text-xs font-semibold text-[#A1A1A6] hover:text-white transition-all flex items-center gap-1.5">
             <span>Chikis</span>
           </button>
         </div>
@@ -216,33 +217,33 @@
     </header>
 
     <!-- Selector Horizontal de los 7 Días -->
-    <nav id="day-nav-bar" aria-label="Días de la semana" class="glass-card rounded-2xl p-1.5 mb-4">
+    <nav id="day-nav-bar" aria-label="Días de la semana" class="glass-card rounded-[24px] p-1.5 mb-4">
       <div id="day-pills" class="grid grid-cols-7 gap-1"></div>
     </nav>
 
     <!-- VISTA 1: RUTINA DIARIA -->
     <main id="view-workout" class="space-y-4">
-      <section class="glass-card rounded-3xl p-4 flex items-center justify-between gap-3">
+      <section class="glass-card rounded-[28px] p-4 flex items-center justify-between gap-3">
         <div>
           <div class="flex items-center gap-2">
             <span id="day-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full accent-soft-bg accent-text border accent-border">Día 1</span>
-            <span id="session-clock-badge" class="text-[11px] text-[#8E8E93] font-medium">Inicio: --:--</span>
+            <span id="session-clock-badge" class="text-[11px] text-[#A1A1A6] font-medium">Inicio: --:--</span>
           </div>
           <h2 id="day-title" class="text-lg font-extrabold text-white mt-1 leading-tight">Lunes · Empuje A</h2>
-          <p id="day-subtitle" class="text-xs text-[#8E8E93]">Pecho, Hombros, Tríceps</p>
+          <p id="day-subtitle" class="text-xs text-[#A1A1A6]">Pecho, Hombros, Tríceps</p>
         </div>
         <div class="text-right shrink-0">
           <div id="day-progress-text" class="text-sm font-extrabold accent-text">0 / 6</div>
-          <div class="text-[10px] text-[#8E8E93] uppercase tracking-wider font-semibold">Ejercicios</div>
+          <div class="text-[10px] text-[#A1A1A6] uppercase tracking-wider font-semibold">Ejercicios</div>
         </div>
       </section>
 
       <div id="exercise-dots-bar" class="flex items-center justify-between gap-2 px-1">
-        <button type="button" onclick="window.prevExercise()" class="w-9 h-9 rounded-full glass-card flex items-center justify-center text-white/80 hover:text-white active:scale-95 transition" title="Ejercicio anterior">
+        <button type="button" onclick="window.prevExercise()" class="w-9 h-9 rounded-full glass-card flex items-center justify-center text-white/85 hover:text-white active:scale-95 transition" title="Ejercicio anterior">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
         </button>
         <div id="exercise-step-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1"></div>
-        <button type="button" onclick="window.nextExercise()" class="w-9 h-9 rounded-full glass-card flex items-center justify-center text-white/80 hover:text-white active:scale-95 transition" title="Siguiente ejercicio">
+        <button type="button" onclick="window.nextExercise()" class="w-9 h-9 rounded-full glass-card flex items-center justify-center text-white/85 hover:text-white active:scale-95 transition" title="Siguiente ejercicio">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
@@ -250,90 +251,25 @@
       <div id="exercise-stage"></div>
     </main>
 
-    <!-- VISTA 2: MÚSICA SINCRONIZADA -->
-    <main id="view-music" class="hidden space-y-4">
-      <section class="glass-card rounded-3xl p-5 space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider accent-text">Sala de audio · Firebase</span>
-            <h2 class="text-base font-extrabold text-white mt-0.5">Reproductor Sincronizado</h2>
-          </div>
-          <span id="audio-sync-badge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/5 text-[#8E8E93]">En espera</span>
-        </div>
-
-        <div id="autoplay-banner" class="hidden rounded-2xl p-3 bg-amber-500/15 border border-amber-400/30 flex items-center justify-between gap-3">
-          <p class="text-[11px] text-amber-100 leading-snug">Hay una pista sonando en la sala. Toca para escucharla sincronizada.</p>
-          <button type="button" onclick="window.unlockAndJoinAudio()" class="px-3 py-1.5 rounded-full bg-amber-400 text-black text-[11px] font-extrabold shrink-0 active:scale-95 transition">Unirme</button>
-        </div>
-
-        <div class="glass-sub rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div id="now-playing-title" class="text-sm font-extrabold text-white truncate">Sin pista seleccionada</div>
-              <div id="now-playing-meta" class="text-[11px] text-[#8E8E93] truncate">Sube un MP3 o elige uno de la lista</div>
-            </div>
-            <button id="btn-audio-toggle" type="button" onclick="window.toggleSharedPlayback()"
-              class="w-11 h-11 rounded-full accent-bg text-black flex items-center justify-center shadow-lg active:scale-95 transition shrink-0"
-              aria-label="Reproducir o pausar">
-              <svg id="icon-audio-play" class="w-5 h-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <svg id="icon-audio-pause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-            </button>
-          </div>
-
-          <div class="space-y-1">
-            <input id="audio-seek-bar" type="range" min="0" max="100" value="0" step="0.5" class="audio-seek"
-              oninput="window.previewSeek(this.value)" onchange="window.commitSharedSeek(this.value)" />
-            <div class="flex justify-between text-[10px] font-semibold text-[#8E8E93] tabular-nums">
-              <span id="audio-current-time">0:00</span>
-              <span id="audio-duration">0:00</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Subida de MP3 a Firebase Storage -->
-        <div class="flex items-center justify-between gap-3 bg-black/50 rounded-2xl p-3.5 border border-white/10">
-          <div class="min-w-0">
-            <div class="text-xs font-bold text-white">Subir canción (.mp3)</div>
-            <div id="audio-upload-status" class="text-[11px] text-[#8E8E93] truncate">Se guarda en Firebase Storage para ambos</div>
-          </div>
-          <label class="accent-bg text-black font-extrabold text-xs px-3.5 py-2.5 rounded-full cursor-pointer active:scale-95 transition shrink-0">
-            <span>Subir MP3</span>
-            <input id="input-mp3-upload" type="file" accept="audio/mpeg,.mp3" class="hidden" onchange="window.handleMp3Upload(this)" />
-          </label>
-        </div>
-      </section>
-
-      <section class="glass-card rounded-3xl p-5 space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-base font-extrabold text-white">Biblioteca compartida</h2>
-            <p class="text-xs text-[#8E8E93]">Toca una pista para reproducirla en todos los dispositivos</p>
-          </div>
-          <span id="audio-tracks-count" class="text-xs font-bold accent-text accent-soft-bg px-2.5 py-1 rounded-full">0 pistas</span>
-        </div>
-        <div id="audio-tracks-list" class="space-y-2.5"></div>
-      </section>
-    </main>
-
-    <!-- VISTA 3: PROGRESO & ASISTENCIA -->
+    <!-- VISTA 2: PROGRESO & ASISTENCIA -->
     <main id="view-progress" class="hidden space-y-4">
-      <section class="glass-card rounded-3xl p-5 space-y-4">
+      <section class="glass-card rounded-[28px] p-5 space-y-4">
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-base font-extrabold text-white">Constancia Semanal</h2>
-            <p class="text-xs text-[#8E8E93]">Sesiones completadas esta semana (Meta: 6 días)</p>
+            <p class="text-xs text-[#A1A1A6]">Sesiones completadas esta semana (Meta: 6 días)</p>
           </div>
-          <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/5 text-white/80">Dúo Sync</span>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-white/85">Dúo Sync</span>
         </div>
 
         <div class="space-y-3">
           <div class="space-y-1.5">
             <div class="flex justify-between text-xs font-bold">
-              <span class="text-[#30D158]">Santi</span>
+              <span class="text-[#6E7BFF]">Santi</span>
               <span id="stat-santi-sessions" class="text-white">0 / 6 sesiones</span>
             </div>
-            <div class="w-full h-2.5 bg-black rounded-full overflow-hidden border border-white/5">
-              <div id="bar-santi-sessions" class="h-full bg-[#30D158] rounded-full transition-all duration-500" style="width: 0%"></div>
+            <div class="w-full h-2.5 bg-black/50 rounded-full overflow-hidden border border-white/10">
+              <div id="bar-santi-sessions" class="h-full bg-[#6E7BFF] rounded-full transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
 
@@ -342,72 +278,72 @@
               <span class="text-[#FF453A]">Chikis</span>
               <span id="stat-chikis-sessions" class="text-white">0 / 6 sesiones</span>
             </div>
-            <div class="w-full h-2.5 bg-black rounded-full overflow-hidden border border-white/5">
+            <div class="w-full h-2.5 bg-black/50 rounded-full overflow-hidden border border-white/10">
               <div id="bar-chikis-sessions" class="h-full bg-[#FF453A] rounded-full transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="glass-card rounded-3xl p-5 space-y-4">
+      <section class="glass-card rounded-[28px] p-5 space-y-4">
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-base font-extrabold text-white">Semanas completadas</h2>
-            <p class="text-xs text-[#8E8E93]">Se suman al pulsar "Reiniciar semana" el domingo</p>
+            <p class="text-xs text-[#A1A1A6]">Se suman al pulsar "Reiniciar semana" el domingo</p>
           </div>
           <svg class="w-6 h-6 accent-text" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></svg>
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <div id="weeks-card-santi" class="glass-sub rounded-2xl p-4 border border-[#30D158]/30">
-            <div class="text-xs font-bold text-[#30D158]">Santi</div>
+          <div id="weeks-card-santi" class="glass-sub rounded-3xl p-4 border border-[#6E7BFF]/35">
+            <div class="text-xs font-bold text-[#6E7BFF]">Santi</div>
             <div class="flex items-baseline gap-1.5 mt-1">
               <span id="stat-santi-weeks" class="text-3xl font-extrabold text-white tracking-tight">0</span>
-              <span id="stat-santi-weeks-label" class="text-[11px] text-[#8E8E93] font-semibold">semanas</span>
+              <span id="stat-santi-weeks-label" class="text-[11px] text-[#A1A1A6] font-semibold">semanas</span>
             </div>
           </div>
-          <div id="weeks-card-chikis" class="glass-sub rounded-2xl p-4 border border-[#FF453A]/30">
+          <div id="weeks-card-chikis" class="glass-sub rounded-3xl p-4 border border-[#FF453A]/35">
             <div class="text-xs font-bold text-[#FF453A]">Chikis</div>
             <div class="flex items-baseline gap-1.5 mt-1">
               <span id="stat-chikis-weeks" class="text-3xl font-extrabold text-white tracking-tight">0</span>
-              <span id="stat-chikis-weeks-label" class="text-[11px] text-[#8E8E93] font-semibold">semanas</span>
+              <span id="stat-chikis-weeks-label" class="text-[11px] text-[#A1A1A6] font-semibold">semanas</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="glass-card rounded-3xl p-5 space-y-4">
+      <section class="glass-card rounded-[28px] p-5 space-y-4">
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-extrabold text-white">Evolución de Peso (<span id="weight-user-label" class="accent-text">Santi</span>)</h2>
-            <p class="text-xs text-[#8E8E93]">Registro mensual de control corporal</p>
+            <p class="text-xs text-[#A1A1A6]">Registro mensual de control corporal</p>
           </div>
-          <div id="latest-weight-badge" class="text-sm font-extrabold accent-text bg-black px-3 py-1 rounded-full border border-white/10">-- kg</div>
+          <div id="latest-weight-badge" class="text-sm font-extrabold accent-text glass-sub px-3 py-1 rounded-full">-- kg</div>
         </div>
 
         <div class="flex items-center gap-2">
-          <input id="input-body-weight" type="number" step="0.1" min="30" max="250" placeholder="Ej: 74.5 kg"
-            class="flex-1 bg-black border border-white/10 rounded-2xl px-4 py-2.5 text-sm text-white placeholder-[#8E8E93] focus:outline-none focus:border-white/30" />
+          <input id="input-body-weight" type="number" step="0.1" min="30" max="250" placeholder="Ej: 63.5 kg"
+            class="flex-1 glass-sub rounded-full px-4 py-2.5 text-sm text-white placeholder-[#A1A1A6] focus:outline-none focus:border-white/30" />
           <button type="button" onclick="window.logBodyWeight()"
-            class="accent-bg text-black font-bold text-xs px-4 py-3 rounded-2xl active:scale-95 transition shrink-0">
+            class="accent-bg text-white font-bold text-xs px-4 py-3 rounded-full active:scale-95 transition shrink-0">
             Registrar peso
           </button>
         </div>
 
-        <div id="weight-chart-box" class="bg-black/70 rounded-2xl p-3 border border-white/5 min-h-[140px] flex items-center justify-center"></div>
+        <div id="weight-chart-box" class="glass-sub rounded-3xl p-3 min-h-[140px] flex items-center justify-center"></div>
       </section>
 
       <!-- Historial de Asistencias Desplegable -->
-      <section class="glass-card rounded-3xl p-5 space-y-3">
+      <section class="glass-card rounded-[28px] p-5 space-y-3">
         <button id="attendance-accordion-btn" type="button" onclick="window.toggleAttendanceAccordion()"
           aria-expanded="false" aria-controls="attendance-accordion-panel"
           class="w-full flex items-center justify-between gap-3 text-left group">
           <div class="min-w-0">
             <h2 class="text-base font-extrabold text-white group-hover:text-white/90 transition">Historial de Asistencias</h2>
-            <p class="text-xs text-[#8E8E93]">Toca para desplegar · Se registra al finalizar tu rutina</p>
+            <p class="text-xs text-[#A1A1A6]">Toca para desplegar · Se registra al finalizar tu rutina</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <span id="total-attendance-count" class="text-xs font-bold accent-text accent-soft-bg px-2.5 py-1 rounded-full">0 registros</span>
-            <span class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/80">
+            <span class="w-8 h-8 rounded-full glass-sub flex items-center justify-center text-white/85">
               <svg id="attendance-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
@@ -425,11 +361,11 @@
   </div>
 
   <!-- Celebración: Semana completada -->
-  <div id="week-celebration" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm px-5" role="dialog" aria-modal="true" aria-labelledby="celebration-title" onclick="if (event.target === this) window.closeWeekCelebration()">
-    <div class="relative w-full max-w-sm glass-card rounded-3xl p-6 text-center space-y-4 celebrate-pop">
+  <div id="week-celebration" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xl px-5" role="dialog" aria-modal="true" aria-labelledby="celebration-title" onclick="if (event.target === this) window.closeWeekCelebration()">
+    <div class="relative w-full max-w-sm glass-card rounded-[32px] p-6 text-center space-y-4 celebrate-pop">
       <div class="relative w-24 h-24 mx-auto">
         <div id="celebration-burst" class="celebrate-burst" aria-hidden="true"></div>
-        <div class="relative w-24 h-24 rounded-full accent-bg text-black flex flex-col items-center justify-center shadow-lg">
+        <div class="relative w-24 h-24 rounded-full accent-bg text-white flex flex-col items-center justify-center shadow-lg">
           <span id="celebration-count" class="text-4xl font-extrabold leading-none">1</span>
         </div>
       </div>
@@ -439,20 +375,20 @@
         <p class="text-sm text-[#A1A1A6] leading-relaxed">Constancia sumada. Las asistencias se limpiaron para empezar la nueva semana de cero; tu historial de peso sigue intacto.</p>
       </div>
       <div class="grid grid-cols-2 gap-2.5 pt-1">
-        <button type="button" onclick="window.goToProgressFromCelebration()" class="py-3 rounded-2xl text-sm font-bold bg-white/10 text-white hover:bg-white/15 active:scale-95 transition">Ver progreso</button>
-        <button id="celebration-close" type="button" onclick="window.closeWeekCelebration()" class="py-3 rounded-2xl text-sm font-extrabold accent-bg text-black active:scale-95 transition">¡Vamos!</button>
+        <button type="button" onclick="window.goToProgressFromCelebration()" class="py-3 rounded-full text-sm font-bold glass-sub text-white hover:bg-white/15 active:scale-95 transition">Ver progreso</button>
+        <button id="celebration-close" type="button" onclick="window.closeWeekCelebration()" class="py-3 rounded-full text-sm font-extrabold accent-bg text-white active:scale-95 transition">¡Vamos!</button>
       </div>
     </div>
   </div>
 
-  <!-- Dynamic Island: Temporizador de Descanso Flotante -->
-  <div id="rest-island" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 hidden w-[94%] max-w-md">
-    <div class="bg-[#1C1C1E]/95 backdrop-blur-xl border border-white/15 rounded-3xl px-4 py-3 shadow-2xl space-y-2.5">
+  <!-- Dynamic Island Liquid Glass: Temporizador de Descanso Flotante -->
+  <div id="rest-island" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 hidden w-[92%] max-w-md">
+    <div class="liquid-pill-bar rounded-[28px] px-4 py-3 space-y-2.5">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <div id="rest-pulse-dot" class="w-2.5 h-2.5 rounded-full accent-bg animate-ping"></div>
           <div>
-            <div id="rest-status-label" class="text-[10px] uppercase tracking-wider text-[#8E8E93] font-semibold">Descanso activo</div>
+            <div id="rest-status-label" class="text-[10px] uppercase tracking-wider text-[#A1A1A6] font-semibold">Descanso activo</div>
             <div id="rest-timer-display" class="text-lg font-extrabold text-white tabular-nums leading-none">01:30</div>
           </div>
         </div>
@@ -463,35 +399,27 @@
         </div>
       </div>
       <div class="grid grid-cols-4 gap-1.5 pt-1 border-t border-white/10">
-        <button type="button" onclick="window.startRestTimer(60)" class="py-1 rounded-xl text-[10px] font-bold bg-black/60 text-[#8E8E93] hover:text-white">60s</button>
-        <button type="button" onclick="window.startRestTimer(90)" class="py-1 rounded-xl text-[10px] font-bold bg-black/60 text-[#8E8E93] hover:text-white">90s</button>
-        <button type="button" onclick="window.startRestTimer(120)" class="py-1 rounded-xl text-[10px] font-bold bg-black/60 text-[#8E8E93] hover:text-white">120s</button>
-        <button type="button" onclick="window.startRestTimer(180)" class="py-1 rounded-xl text-[10px] font-bold bg-black/60 text-[#8E8E93] hover:text-white">180s</button>
+        <button type="button" onclick="window.startRestTimer(60)" class="py-1 rounded-full text-[10px] font-bold bg-black/40 text-[#A1A1A6] hover:text-white">60s</button>
+        <button type="button" onclick="window.startRestTimer(90)" class="py-1 rounded-full text-[10px] font-bold bg-black/40 text-[#A1A1A6] hover:text-white">90s</button>
+        <button type="button" onclick="window.startRestTimer(120)" class="py-1 rounded-full text-[10px] font-bold bg-black/40 text-[#A1A1A6] hover:text-white">120s</button>
+        <button type="button" onclick="window.startRestTimer(180)" class="py-1 rounded-full text-[10px] font-bold bg-black/40 text-[#A1A1A6] hover:text-white">180s</button>
       </div>
     </div>
   </div>
 
-  <!-- Navegación Inferior Estilo iOS Tab Bar -->
-  <footer class="fixed bottom-0 inset-x-0 z-30 bg-[#1C1C1E]/90 backdrop-blur-xl border-t border-white/10">
-    <div class="max-w-xl mx-auto grid grid-cols-3 h-16">
+  <!-- Navegación Inferior Flotante Liquid Glass (Rutina / Progreso) -->
+  <footer class="fixed bottom-3 inset-x-0 z-30 px-4 pointer-events-none">
+    <div class="max-w-xs mx-auto grid grid-cols-2 h-16 liquid-pill-bar rounded-full px-1.5 pointer-events-auto">
       <button id="tab-workout" type="button" onclick="window.switchTab('workout')"
-        class="flex flex-col items-center justify-center gap-1 accent-text transition">
+        class="flex flex-col items-center justify-center gap-0.5 rounded-full accent-text bg-white/10 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
         </svg>
         <span class="text-[11px] font-bold">Rutina</span>
       </button>
 
-      <button id="tab-music" type="button" onclick="window.switchTab('music')"
-        class="flex flex-col items-center justify-center gap-1 text-[#8E8E93] transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-        </svg>
-        <span class="text-[11px] font-bold">Música</span>
-      </button>
-
       <button id="tab-progress" type="button" onclick="window.switchTab('progress')"
-        class="flex flex-col items-center justify-center gap-1 text-[#8E8E93] transition">
+        class="flex flex-col items-center justify-center gap-0.5 rounded-full text-[#A1A1A6] transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
         </svg>
@@ -509,17 +437,9 @@
       collection,
       doc,
       setDoc,
-      deleteDoc,
       onSnapshot,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import {
-      getStorage,
-      ref as storageRef,
-      uploadBytesResumable,
-      getDownloadURL,
-      deleteObject
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDhimH-wzjSglqclyryBmWQj82auXt0_W4",
@@ -532,7 +452,6 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const storage = getStorage(app);
 
     let db;
     try {
@@ -550,8 +469,6 @@
     const ROOM_ID = "chikitrack_santi_chikis_v1";
     const roomRef = doc(db, "gym_rooms", ROOM_ID);
     const photosColRef = collection(db, "gym_rooms", ROOM_ID, "photos");
-    const audioTracksColRef = collection(db, "gym_rooms", ROOM_ID, "audio_tracks");
-    const audioStateDocRef = doc(db, "gym_rooms", ROOM_ID, "audio_state", "player");
 
     function photoDocId(profileKey, exerciseKey) {
       return `${profileKey}--${encodeURIComponent(exerciseKey)}`;
@@ -568,7 +485,7 @@
 
     const DEFAULT_SHARED_STATE = {
       profiles: {
-        santi: { name: "Santi", accent: "#30D158", completedWeeks: 0, attendance: [], monthlyWeights: [], exercisePhotos: {}, completedSets: {} },
+        santi: { name: "Santi", accent: "#6E7BFF", completedWeeks: 0, attendance: [], monthlyWeights: [], exercisePhotos: {}, completedSets: {} },
         chikis: { name: "Chikis", accent: "#FF453A", completedWeeks: 0, attendance: [], monthlyWeights: [], exercisePhotos: {}, completedSets: {} }
       },
       updatedAt: null
@@ -684,7 +601,7 @@
       const dot = document.getElementById("sync-dot");
       const lbl = document.getElementById("sync-label");
       if (dot) {
-        if (status === "online") dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        if (status === "online") dot.className = "w-2 h-2 rounded-full bg-[#6E7BFF]";
         else if (status === "syncing") dot.className = "w-2 h-2 rounded-full bg-sky-400 animate-pulse";
         else dot.className = "w-2 h-2 rounded-full bg-amber-400";
       }
@@ -889,307 +806,6 @@
     }
 
     // =========================================================================
-    // AUDIO SINCRONIZADO (FIREBASE STORAGE + FIRESTORE)
-    // =========================================================================
-    const audioEl = document.getElementById("shared-audio-el");
-    let audioTracks = [];
-    let audioRoomState = {
-      activeTrackId: null,
-      isPlaying: false,
-      positionSec: 0,
-      updatedAtMs: 0,
-      updatedBy: ""
-    };
-    let isSeekingManually = false;
-
-    function formatAudioTime(sec) {
-      const s = Math.max(0, Math.floor(Number(sec) || 0));
-      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-    }
-
-    function setAudioSyncBadge(text, active = false) {
-      const el = document.getElementById("audio-sync-badge");
-      if (!el) return;
-      el.textContent = text;
-      el.className = active
-        ? "text-[10px] font-bold px-2.5 py-1 rounded-full accent-soft-bg accent-text border accent-border"
-        : "text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/5 text-[#8E8E93]";
-    }
-
-    function getActiveTrack() {
-      return audioTracks.find(t => t.id === audioRoomState.activeTrackId) || null;
-    }
-
-    function updateAudioPlayerUI() {
-      const track = getActiveTrack();
-      const titleEl = document.getElementById("now-playing-title");
-      const metaEl = document.getElementById("now-playing-meta");
-      const playIcon = document.getElementById("icon-audio-play");
-      const pauseIcon = document.getElementById("icon-audio-pause");
-      const countEl = document.getElementById("audio-tracks-count");
-      const listEl = document.getElementById("audio-tracks-list");
-
-      if (titleEl) titleEl.textContent = track ? track.title : "Sin pista seleccionada";
-      if (metaEl) {
-        metaEl.textContent = track
-          ? `Subida por ${track.uploadedBy || "Sala"}${audioRoomState.updatedBy ? ` · Control: ${audioRoomState.updatedBy}` : ""}`
-          : "Sube un MP3 o elige uno de la lista";
-      }
-      if (playIcon && pauseIcon) {
-        playIcon.classList.toggle("hidden", Boolean(audioRoomState.isPlaying));
-        pauseIcon.classList.toggle("hidden", !audioRoomState.isPlaying);
-      }
-      if (countEl) countEl.textContent = `${audioTracks.length} ${audioTracks.length === 1 ? "pista" : "pistas"}`;
-
-      if (listEl) {
-        if (!audioTracks.length) {
-          listEl.innerHTML = `<div class="bg-black/50 rounded-2xl p-4 text-center border border-white/5"><p class="text-xs text-[#8E8E93]">Todavía no hay archivos MP3 en la sala. Sube el primero arriba.</p></div>`;
-        } else {
-          listEl.innerHTML = audioTracks.map(t => {
-            const isActive = t.id === audioRoomState.activeTrackId;
-            const uploaderColor = t.uploadedBy === "Chikis" ? "text-[#FF453A]" : "text-[#30D158]";
-            return `
-              <div class="glass-sub rounded-2xl p-3 flex items-center justify-between gap-2 ${isActive ? "border accent-border" : ""}">
-                <button type="button" onclick="window.selectAndPlayTrack('${t.id}')" class="flex items-center gap-3 min-w-0 flex-1 text-left">
-                  <div class="w-9 h-9 rounded-xl ${isActive ? "accent-bg text-black" : "bg-black/60 text-white/80"} flex items-center justify-center shrink-0">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">${isActive && audioRoomState.isPlaying ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>'}</svg>
-                  </div>
-                  <div class="min-w-0">
-                    <div class="text-xs font-bold ${isActive ? "accent-text" : "text-white"} truncate">${t.title}</div>
-                    <div class="text-[10px] text-[#8E8E93] truncate">Subida por <span class="${uploaderColor} font-bold">${t.uploadedBy || "Sala"}</span>${t.durationSec ? ` · ${formatAudioTime(t.durationSec)}` : ""}</div>
-                  </div>
-                </button>
-                <button type="button" onclick="window.deleteAudioTrack('${t.id}')"
-                  class="w-8 h-8 rounded-full bg-black/50 flex items-center justify-center text-[#8E8E93] hover:text-[#FF453A] hover:bg-[#FF453A]/15 active:scale-95 transition shrink-0"
-                  title="Eliminar pista">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></svg>
-                </button>
-              </div>
-            `;
-          }).join("");
-        }
-      }
-    }
-
-    function applyRemoteAudioState() {
-      const track = getActiveTrack();
-      const banner = document.getElementById("autoplay-banner");
-      if (!track) {
-        audioEl.pause();
-        setAudioSyncBadge("En espera", false);
-        updateAudioPlayerUI();
-        return;
-      }
-
-      if (audioEl.dataset.trackId !== track.id) {
-        audioEl.src = track.url;
-        audioEl.dataset.trackId = track.id;
-        audioEl.load();
-      }
-
-      const elapsed = audioRoomState.isPlaying && audioRoomState.updatedAtMs
-        ? Math.max(0, (Date.now() - audioRoomState.updatedAtMs) / 1000)
-        : 0;
-      const targetTime = Math.max(0, (Number(audioRoomState.positionSec) || 0) + elapsed);
-
-      const syncPosition = () => {
-        if (Math.abs((audioEl.currentTime || 0) - targetTime) > 0.5 && isFinite(targetTime)) {
-          try { audioEl.currentTime = targetTime; } catch (_) {}
-        }
-      };
-
-      if (audioEl.readyState >= 1) syncPosition();
-      else audioEl.addEventListener("loadedmetadata", syncPosition, { once: true });
-
-      if (audioRoomState.isPlaying) {
-        setAudioSyncBadge("Sincronizado", true);
-        audioEl.play().then(() => {
-          if (banner) banner.classList.add("hidden");
-        }).catch(() => {
-          if (banner) banner.classList.remove("hidden");
-        });
-      } else {
-        audioEl.pause();
-        if (banner) banner.classList.add("hidden");
-        setAudioSyncBadge("En pausa", false);
-      }
-      updateAudioPlayerUI();
-    }
-
-    async function pushAudioState(partial) {
-      try {
-        await setDoc(audioStateDocRef, {
-          activeTrackId: audioRoomState.activeTrackId,
-          isPlaying: audioRoomState.isPlaying,
-          positionSec: audioRoomState.positionSec,
-          ...partial,
-          updatedBy: state.activeUser,
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-      } catch (err) {
-        console.warn("Error actualizando estado de audio:", err);
-        window.showToast("No se pudo sincronizar el reproductor");
-      }
-    }
-
-    window.unlockAndJoinAudio = function() {
-      const banner = document.getElementById("autoplay-banner");
-      if (banner) banner.classList.add("hidden");
-      applyRemoteAudioState();
-    };
-
-    window.selectAndPlayTrack = async function(trackId) {
-      const isSame = audioRoomState.activeTrackId === trackId;
-      if (isSame) {
-        await window.toggleSharedPlayback();
-        return;
-      }
-      await pushAudioState({ activeTrackId: trackId, isPlaying: true, positionSec: 0 });
-    };
-
-    window.toggleSharedPlayback = async function() {
-      if (!audioRoomState.activeTrackId) {
-        if (audioTracks.length) await pushAudioState({ activeTrackId: audioTracks[0].id, isPlaying: true, positionSec: 0 });
-        else window.showToast("Sube primero un archivo MP3");
-        return;
-      }
-      const nextPlaying = !audioRoomState.isPlaying;
-      await pushAudioState({ isPlaying: nextPlaying, positionSec: audioEl.currentTime || 0 });
-    };
-
-    window.previewSeek = function(val) {
-      isSeekingManually = true;
-      const cur = document.getElementById("audio-current-time");
-      if (cur) cur.textContent = formatAudioTime(val);
-    };
-
-    window.commitSharedSeek = async function(val) {
-      isSeekingManually = false;
-      const sec = Math.max(0, Number(val) || 0);
-      try { audioEl.currentTime = sec; } catch (_) {}
-      await pushAudioState({ positionSec: sec });
-    };
-
-    window.handleMp3Upload = async function(inputEl) {
-      const file = inputEl.files && inputEl.files[0];
-      if (!file) return;
-      inputEl.value = "";
-      const statusEl = document.getElementById("audio-upload-status");
-      const safeName = file.name.replace(/[^\w.\- ]+/g, "_");
-      const trackId = `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-      const path = `gym_rooms/${ROOM_ID}/audio/${trackId}_${safeName}`;
-      const sRef = storageRef(storage, path);
-
-      if (statusEl) statusEl.textContent = "Subiendo 0%...";
-      const contentType = file.type && file.type.startsWith("audio/") ? file.type : "audio/mpeg";
-      const uploadTask = uploadBytesResumable(sRef, file, { contentType });
-
-      uploadTask.on("state_changed",
-        (snap) => {
-          const pct = Math.round((snap.bytesTransferred / snap.totalBytes) * 100);
-          if (statusEl) statusEl.textContent = `Subiendo ${pct}%...`;
-        },
-        (err) => {
-          const code = err?.code || "desconocido";
-          console.error("Error subiendo MP3:", err);
-          if (statusEl) statusEl.textContent = `Error [${code}] · revisa reglas de Storage`;
-          window.showToast(`Error al subir (${code})`);
-        },
-        async () => {
-          try {
-            const url = await getDownloadURL(uploadTask.snapshot.ref);
-            const cleanTitle = file.name.replace(/\.mp3$/i, "");
-            await setDoc(doc(audioTracksColRef, trackId), {
-              id: trackId,
-              title: cleanTitle,
-              url,
-              storagePath: path,
-              uploadedBy: state.activeUser,
-              createdAt: serverTimestamp(),
-              createdAtMs: Date.now()
-            });
-            if (statusEl) statusEl.textContent = "Se guarda en Firebase Storage para ambos";
-            window.showToast(`MP3 guardado: ${cleanTitle}`);
-            if (!audioRoomState.activeTrackId) {
-              await pushAudioState({ activeTrackId: trackId, isPlaying: false, positionSec: 0 });
-            }
-          } catch (err) {
-            const code = err?.code || "firestore";
-            console.error("Error guardando metadatos del MP3:", err);
-            if (statusEl) statusEl.textContent = `Error al registrar [${code}]`;
-            window.showToast(`No se pudo registrar (${code})`);
-          }
-        }
-      );
-    };
-
-    window.deleteAudioTrack = async function(trackId) {
-      const track = audioTracks.find(t => t.id === trackId);
-      if (!track) return;
-      if (!window.confirm(`¿Eliminar "${track.title}" de la biblioteca compartida?`)) return;
-      try {
-        await deleteDoc(doc(audioTracksColRef, trackId));
-        if (track.storagePath) {
-          await deleteObject(storageRef(storage, track.storagePath)).catch(() => {});
-        }
-        if (audioRoomState.activeTrackId === trackId) {
-          await pushAudioState({ activeTrackId: null, isPlaying: false, positionSec: 0 });
-        }
-        window.showToast("Pista eliminada");
-      } catch (err) {
-        console.warn("Error eliminando pista:", err);
-        window.showToast("No se pudo eliminar la pista");
-      }
-    };
-
-    audioEl.addEventListener("timeupdate", () => {
-      if (isSeekingManually) return;
-      const bar = document.getElementById("audio-seek-bar");
-      const cur = document.getElementById("audio-current-time");
-      const dur = document.getElementById("audio-duration");
-      if (bar && isFinite(audioEl.duration) && audioEl.duration > 0) {
-        bar.max = Math.floor(audioEl.duration);
-        bar.value = audioEl.currentTime || 0;
-      }
-      if (cur) cur.textContent = formatAudioTime(audioEl.currentTime);
-      if (dur && isFinite(audioEl.duration)) dur.textContent = formatAudioTime(audioEl.duration);
-    });
-
-    audioEl.addEventListener("ended", async () => {
-      if (!audioTracks.length) return;
-      const idx = audioTracks.findIndex(t => t.id === audioRoomState.activeTrackId);
-      const next = audioTracks[(idx + 1) % audioTracks.length];
-      await pushAudioState({ activeTrackId: next.id, isPlaying: true, positionSec: 0 });
-    });
-
-    function subscribeToAudioRoom() {
-      onSnapshot(audioTracksColRef, (snapshot) => {
-        const list = [];
-        snapshot.forEach(d => {
-          const data = d.data();
-          if (data && data.url) list.push({ id: d.id, ...data });
-        });
-        list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-        audioTracks = list;
-        updateAudioPlayerUI();
-        applyRemoteAudioState();
-      }, () => {});
-
-      onSnapshot(audioStateDocRef, (snapshot) => {
-        if (!snapshot.exists()) return;
-        const d = snapshot.data();
-        audioRoomState = {
-          activeTrackId: d.activeTrackId || null,
-          isPlaying: Boolean(d.isPlaying),
-          positionSec: Number(d.positionSec) || 0,
-          updatedAtMs: d.updatedAt && typeof d.updatedAt.toMillis === "function" ? d.updatedAt.toMillis() : Date.now(),
-          updatedBy: d.updatedBy || ""
-        };
-        applyRemoteAudioState();
-      }, () => {});
-    }
-
-    // =========================================================================
     // 1. RUTINA SEMANAL COMPLETA
     // =========================================================================
     const ROUTINE_DAYS = [
@@ -1261,16 +877,26 @@
     function applyAccentForUser(user) {
       const root = document.documentElement;
       if (user === "Santi") {
-        root.style.setProperty("--accent", "#30D158");
-        root.style.setProperty("--accent-soft", "rgba(48, 209, 88, 0.15)");
-        root.style.setProperty("--accent-border", "rgba(48, 209, 88, 0.35)");
-        root.style.setProperty("--accent-glow", "rgba(48, 209, 88, 0.28)");
+        root.style.setProperty("--accent", "#6E7BFF");
+        root.style.setProperty("--accent-soft", "rgba(110, 123, 255, 0.16)");
+        root.style.setProperty("--accent-border", "rgba(110, 123, 255, 0.42)");
+        root.style.setProperty("--accent-glow", "rgba(110, 123, 255, 0.34)");
       } else {
         root.style.setProperty("--accent", "#FF453A");
-        root.style.setProperty("--accent-soft", "rgba(255, 69, 58, 0.15)");
-        root.style.setProperty("--accent-border", "rgba(255, 69, 58, 0.35)");
-        root.style.setProperty("--accent-glow", "rgba(255, 69, 58, 0.28)");
+        root.style.setProperty("--accent-soft", "rgba(255, 69, 58, 0.16)");
+        root.style.setProperty("--accent-border", "rgba(255, 69, 58, 0.42)");
+        root.style.setProperty("--accent-glow", "rgba(255, 69, 58, 0.34)");
       }
+    }
+
+    function openProfileGateModal() {
+      const modal = document.getElementById("profile-gate-modal");
+      if (modal) { modal.classList.remove("hidden"); modal.classList.add("flex"); }
+    }
+
+    function closeProfileGateModal() {
+      const modal = document.getElementById("profile-gate-modal");
+      if (modal) { modal.classList.add("hidden"); modal.classList.remove("flex"); }
     }
 
     function checkInitialProfileSession() {
@@ -1278,21 +904,22 @@
         const raw = localStorage.getItem(PROFILE_SESSION_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if ((parsed.user === "Santi" || parsed.user === "Chikis") && typeof parsed.selectedAt === "number" && (Date.now() - parsed.selectedAt) < TWELVE_HOURS_MS) {
+          const validUser = parsed.user === "Santi" || parsed.user === "Chikis";
+          const isFresh = typeof parsed.selectedAt === "number" && (Date.now() - parsed.selectedAt) < TWELVE_HOURS_MS;
+          if (validUser && isFresh) {
             state.activeUser = parsed.user;
             applyAccentForUser(parsed.user);
+            closeProfileGateModal();
             return;
           }
         }
       } catch (_) {}
-      const modal = document.getElementById("profile-gate-modal");
-      if (modal) { modal.classList.remove("hidden"); modal.classList.add("flex"); }
+      openProfileGateModal();
     }
 
     window.confirmInitialProfile = function(user) {
       try { localStorage.setItem(PROFILE_SESSION_KEY, JSON.stringify({ user, selectedAt: Date.now() })); } catch (_) {}
-      const modal = document.getElementById("profile-gate-modal");
-      if (modal) { modal.classList.add("hidden"); modal.classList.remove("flex"); }
+      closeProfileGateModal();
       window.switchUser(user);
     };
 
@@ -1383,13 +1010,11 @@
     window.switchTab = function(tab) {
       state.activeTab = tab;
       document.getElementById("view-workout").classList.toggle("hidden", tab !== "workout");
-      document.getElementById("view-music").classList.toggle("hidden", tab !== "music");
       document.getElementById("view-progress").classList.toggle("hidden", tab !== "progress");
-      document.getElementById("day-nav-bar").classList.toggle("hidden", tab === "music");
 
-      ["workout", "music", "progress"].forEach(t => {
+      ["workout", "progress"].forEach(t => {
         const el = document.getElementById(`tab-${t}`);
-        if (el) el.className = `flex flex-col items-center justify-center gap-1 transition ${tab === t ? "accent-text" : "text-[#8E8E93]"}`;
+        if (el) el.className = `flex flex-col items-center justify-center gap-0.5 rounded-full transition ${tab === t ? "accent-text bg-white/10" : "text-[#A1A1A6]"}`;
       });
       window.renderAll();
     };
@@ -1560,7 +1185,6 @@
       syncFullscreenButtonUI();
       renderDaySelector();
       if (state.activeTab === "workout") renderWorkoutView();
-      else if (state.activeTab === "music") updateAudioPlayerUI();
       else renderProgressView();
     };
 
@@ -1568,11 +1192,11 @@
       const btnS = document.getElementById("btn-user-santi");
       const btnC = document.getElementById("btn-user-chikis");
       if (state.activeUser === "Santi") {
-        btnS.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-[#30D158] text-black transition-all flex items-center gap-1.5";
-        btnC.className = "px-3 py-1.5 rounded-full text-xs font-semibold text-[#8E8E93] hover:text-white transition-all flex items-center gap-1.5";
+        btnS.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-[#6E7BFF] text-white transition-all flex items-center gap-1.5";
+        btnC.className = "px-3 py-1.5 rounded-full text-xs font-semibold text-[#A1A1A6] hover:text-white transition-all flex items-center gap-1.5";
       } else {
         btnC.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-[#FF453A] text-white transition-all flex items-center gap-1.5";
-        btnS.className = "px-3 py-1.5 rounded-full text-xs font-semibold text-[#8E8E93] hover:text-white transition-all flex items-center gap-1.5";
+        btnS.className = "px-3 py-1.5 rounded-full text-xs font-semibold text-[#A1A1A6] hover:text-white transition-all flex items-center gap-1.5";
       }
     }
 
@@ -1582,7 +1206,7 @@
       document.getElementById("day-pills").innerHTML = ROUTINE_DAYS.map((d, idx) => {
         const isSelected = idx === state.selectedDayIndex;
         const hasDone = attendance.some(r => r.dayId === d.id || r.dayLabel === d.name);
-        return `<button type="button" onclick="window.selectDay(${idx})" class="py-2 px-1 rounded-xl flex flex-col items-center justify-center transition-all duration-200 ${isSelected ? "accent-bg text-black font-extrabold shadow-md" : "text-[#8E8E93] hover:text-white hover:bg-white/5 font-semibold"}"><span class="text-xs leading-none">${d.short}</span><span class="w-1.5 h-1.5 rounded-full mt-1.5 ${isSelected ? "bg-black/70" : hasDone ? "accent-bg" : "bg-transparent"}"></span></button>`;
+        return `<button type="button" onclick="window.selectDay(${idx})" class="py-2 px-1 rounded-full flex flex-col items-center justify-center transition-all duration-200 ${isSelected ? "accent-bg text-white font-extrabold shadow-md" : "text-[#A1A1A6] hover:text-white hover:bg-white/10 font-semibold"}"><span class="text-xs leading-none">${d.short}</span><span class="w-1.5 h-1.5 rounded-full mt-1.5 ${isSelected ? "bg-white/80" : hasDone ? "accent-bg" : "bg-transparent"}"></span></button>`;
       }).join("");
     }
 
@@ -1599,7 +1223,7 @@
       if (day.isRest) {
         dotsBar.classList.add("hidden");
         document.getElementById("day-progress-text").textContent = "Descanso";
-        stage.innerHTML = `<section class="glass-card rounded-3xl p-6 text-center space-y-5 relative overflow-hidden"><div class="celebrate-glow"></div><h3 class="text-2xl font-extrabold text-white relative">Domingo de recuperación</h3><p class="text-sm text-[#A1A1A6] relative">${day.restDescription}</p><button type="button" onclick="window.resetWeek()" class="relative w-full accent-bg text-black font-extrabold text-base py-4 rounded-2xl shadow-lg active:scale-[0.98] transition">Reiniciar semana</button></section>`;
+        stage.innerHTML = `<section class="glass-card rounded-[28px] p-6 text-center space-y-5 relative overflow-hidden"><div class="celebrate-glow"></div><h3 class="text-2xl font-extrabold text-white relative">Domingo de recuperación</h3><p class="text-sm text-[#A1A1A6] relative">${day.restDescription}</p><button type="button" onclick="window.resetWeek()" class="relative w-full accent-bg text-white font-extrabold text-base py-4 rounded-full shadow-lg active:scale-[0.98] transition">Reiniciar semana</button></section>`;
         return;
       }
 
@@ -1615,7 +1239,7 @@
         const arr = userDaySets[ex.id] || [];
         const isDone = arr.length === ex.sets && arr.every(Boolean);
         const isCurrent = idx === state.currentExerciseIdx;
-        return `<button type="button" onclick="window.selectExercise(${idx})" class="h-7 px-3 rounded-full text-xs font-bold transition-all shrink-0 ${isCurrent ? "accent-bg text-black scale-105" : isDone ? "accent-soft-bg accent-text border accent-border" : "bg-[#1C1C1E] text-[#8E8E93] border border-white/10"}">${idx + 1}</button>`;
+        return `<button type="button" onclick="window.selectExercise(${idx})" class="h-7 px-3 rounded-full text-xs font-bold transition-all shrink-0 ${isCurrent ? "accent-bg text-white scale-105" : isDone ? "accent-soft-bg accent-text border accent-border" : "glass-sub text-[#A1A1A6]"}">${idx + 1}</button>`;
       }).join("");
 
       const ex = day.exercises[state.currentExerciseIdx];
@@ -1630,24 +1254,24 @@
 
       let photoSlotHtml = "";
       if (confirmedPhotoUrl) {
-        photoSlotHtml = `<div class="aspect-square w-full max-w-[360px] mx-auto bg-black rounded-2xl border border-white/10 overflow-hidden relative flex items-center justify-center select-none"><img src="${confirmedPhotoUrl}" alt="${activeTitle}" class="w-full h-full object-contain bg-black pointer-events-none" /><div class="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md border border-white/15 px-3 py-1 rounded-full flex items-center gap-1.5 text-[10px] font-bold text-white/85"><span>Imagen confirmada y bloqueada</span></div></div>`;
+        photoSlotHtml = `<div class="aspect-square w-full max-w-[360px] mx-auto bg-black/60 rounded-3xl border border-white/10 overflow-hidden relative flex items-center justify-center select-none"><img src="${confirmedPhotoUrl}" alt="${activeTitle}" class="w-full h-full object-contain bg-black pointer-events-none" /><div class="absolute bottom-3 left-3 liquid-pill-bar px-3 py-1 rounded-full flex items-center gap-1.5 text-[10px] font-bold text-white/90"><span>Imagen confirmada y bloqueada</span></div></div>`;
       } else if (pendingPhoto) {
-        photoSlotHtml = `<div class="aspect-square w-full max-w-[360px] mx-auto bg-black rounded-2xl border-2 accent-border overflow-hidden relative flex items-center justify-center"><img src="${pendingPhoto.previewUrl}" alt="Vista previa" class="w-full h-full object-contain bg-black" /><div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/95 to-transparent flex items-center justify-center gap-2"><button type="button" onclick="window.cancelPendingImage('${mediaKey}')" class="px-3.5 py-2 rounded-full bg-white/15 text-white text-xs font-bold">Cancelar</button><button type="button" onclick="window.confirmPendingImage('${mediaKey}')" class="px-4 py-2 rounded-full accent-bg text-black text-xs font-extrabold">Confirmar imagen</button></div></div>`;
+        photoSlotHtml = `<div class="aspect-square w-full max-w-[360px] mx-auto bg-black/60 rounded-3xl border-2 accent-border overflow-hidden relative flex items-center justify-center"><img src="${pendingPhoto.previewUrl}" alt="Vista previa" class="w-full h-full object-contain bg-black" /><div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/95 to-transparent flex items-center justify-center gap-2"><button type="button" onclick="window.cancelPendingImage('${mediaKey}')" class="px-3.5 py-2 rounded-full bg-white/15 text-white text-xs font-bold">Cancelar</button><button type="button" onclick="window.confirmPendingImage('${mediaKey}')" class="px-4 py-2 rounded-full accent-bg text-white text-xs font-extrabold">Confirmar imagen</button></div></div>`;
       } else {
-        photoSlotHtml = `<div ondragover="window.handleDropzoneDragOver(event, this)" ondragleave="window.handleDropzoneDragLeave(event, this)" ondrop="window.handleDropzoneDrop(event, '${mediaKey}', this)" class="aspect-square w-full max-w-[360px] mx-auto bg-black rounded-2xl border-2 border-dashed border-white/15 flex items-center justify-center p-6 text-center"><div class="space-y-3"><p class="text-xs font-bold text-white">${activeTitle}</p><label class="accent-bg text-black font-bold text-xs px-4 py-2.5 rounded-full cursor-pointer inline-block"><span>Seleccionar imagen (1:1)</span><input type="file" accept="image/*" class="hidden" onchange="window.handleCustomImageUpload('${mediaKey}', this)" /></label></div></div>`;
+        photoSlotHtml = `<div ondragover="window.handleDropzoneDragOver(event, this)" ondragleave="window.handleDropzoneDragLeave(event, this)" ondrop="window.handleDropzoneDrop(event, '${mediaKey}', this)" class="aspect-square w-full max-w-[360px] mx-auto glass-sub rounded-3xl border-2 border-dashed border-white/15 flex items-center justify-center p-6 text-center"><div class="space-y-3"><p class="text-xs font-bold text-white">${activeTitle}</p><label class="accent-bg text-white font-bold text-xs px-4 py-2.5 rounded-full cursor-pointer inline-block"><span>Seleccionar imagen (1:1)</span><input type="file" accept="image/*" class="hidden" onchange="window.handleCustomImageUpload('${mediaKey}', this)" /></label></div></div>`;
       }
 
-      stage.innerHTML = `<article class="glass-card rounded-3xl p-5 space-y-4">
+      stage.innerHTML = `<article class="glass-card rounded-[28px] p-5 space-y-4">
         <div class="space-y-2">
-          <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold text-[#8E8E93] uppercase tracking-wider">Ejercicio ${state.currentExerciseIdx + 1} de ${totalEx} · ${ex.focus}</span><a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-[11px] font-semibold text-white/90">↗ Video</a></div>
+          <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold text-[#A1A1A6] uppercase tracking-wider">Ejercicio ${state.currentExerciseIdx + 1} de ${totalEx} · ${ex.focus}</span><a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="glass-sub px-2.5 py-1 rounded-full text-[11px] font-semibold text-white/90">↗ Video</a></div>
           <h3 class="text-lg font-extrabold text-white leading-snug">${ex.name}</h3>
           <div class="inline-flex items-center accent-soft-bg border accent-border px-3 py-1 rounded-full"><span class="text-xs font-extrabold accent-text">${ex.repsText}</span></div>
         </div>
-        ${ex.variants ? `<div class="flex flex-wrap gap-1.5 bg-black/60 p-1.5 rounded-2xl border border-white/10">${ex.variants.map((v, vIdx) => `<button type="button" onclick="window.selectVariant('${ex.id}', ${vIdx})" class="flex-1 min-w-[90px] py-1.5 px-2.5 rounded-xl text-xs font-semibold ${vIdx === variantIdx ? "bg-[#2C2C2E] text-white" : "text-[#8E8E93]"}">${v.label}</button>`).join("")}</div>` : ""}
+        ${ex.variants ? `<div class="flex flex-wrap gap-1.5 glass-sub p-1.5 rounded-full">${ex.variants.map((v, vIdx) => `<button type="button" onclick="window.selectVariant('${ex.id}', ${vIdx})" class="flex-1 min-w-[90px] py-1.5 px-2.5 rounded-full text-xs font-semibold ${vIdx === variantIdx ? "bg-white/15 text-white" : "text-[#A1A1A6]"}">${v.label}</button>`).join("")}</div>` : ""}
         ${photoSlotHtml}
-        <p class="text-xs text-[#A1A1A6] leading-relaxed bg-black/40 rounded-2xl p-3.5 border border-white/5">${ex.note}</p>
-        <div class="grid grid-cols-${Math.min(ex.sets, 5)} gap-2">${setsState.map((done, sIdx) => `<button type="button" onclick="window.toggleSet('${ex.id}', ${sIdx}, ${ex.sets}, ${ex.isCompound})" class="py-3 rounded-2xl font-bold text-xs flex flex-col items-center gap-1 ${done ? "accent-bg text-black" : "glass-sub text-white/85"}"><span>Serie ${sIdx + 1}</span><span class="text-[10px]">${done ? "✓ Lista" : "Pendiente"}</span></button>`).join("")}</div>
-        ${!isLastExercise ? `<button type="button" onclick="window.nextExercise()" class="w-full py-3.5 rounded-2xl bg-[#2C2C2E] text-white font-bold text-sm">Siguiente Ejercicio</button>` : `<button type="button" onclick="window.finishDailyWorkout()" class="w-full py-4 rounded-2xl accent-bg text-black font-extrabold text-sm accent-shadow">Finalizar Rutina y Registrar Asistencia</button>`}
+        <p class="text-xs text-[#A1A1A6] leading-relaxed glass-sub rounded-2xl p-3.5">${ex.note}</p>
+        <div class="grid grid-cols-${Math.min(ex.sets, 5)} gap-2">${setsState.map((done, sIdx) => `<button type="button" onclick="window.toggleSet('${ex.id}', ${sIdx}, ${ex.sets}, ${ex.isCompound})" class="py-3 rounded-2xl font-bold text-xs flex flex-col items-center gap-1 ${done ? "accent-bg text-white" : "glass-sub text-white/85"}"><span>Serie ${sIdx + 1}</span><span class="text-[10px]">${done ? "✓ Lista" : "Pendiente"}</span></button>`).join("")}</div>
+        ${!isLastExercise ? `<button type="button" onclick="window.nextExercise()" class="w-full py-3.5 rounded-full glass-sub text-white font-bold text-sm">Siguiente Ejercicio</button>` : `<button type="button" onclick="window.finishDailyWorkout()" class="w-full py-4 rounded-full accent-bg text-white font-extrabold text-sm accent-shadow">Finalizar Rutina y Registrar Asistencia</button>`}
       </article>`;
     }
 
@@ -1674,11 +1298,11 @@
       const chartBox = document.getElementById("weight-chart-box");
       if (!weights.length) {
         latestBadge.textContent = "-- kg";
-        chartBox.innerHTML = `<p class="text-xs text-[#8E8E93] text-center">Registra el peso actual de ${user} para visualizar su curva mensual.</p>`;
+        chartBox.innerHTML = `<p class="text-xs text-[#A1A1A6] text-center">Registra el peso actual de ${user} para visualizar su curva mensual.</p>`;
       } else {
         const latest = weights[weights.length - 1];
         latestBadge.textContent = `${latest.weightKg} kg`;
-        chartBox.innerHTML = `<div class="text-center"><div class="text-2xl font-extrabold accent-text">${latest.weightKg} kg</div><div class="text-[11px] text-[#8E8E93]">${latest.month}</div></div>`;
+        chartBox.innerHTML = `<div class="text-center"><div class="text-2xl font-extrabold accent-text">${latest.weightKg} kg</div><div class="text-[11px] text-[#A1A1A6]">${latest.month}</div></div>`;
       }
 
       const combinedAttendance = [
@@ -1691,7 +1315,7 @@
       const summaryPills = document.getElementById("attendance-summary-pills");
       if (summaryPills) {
         summaryPills.innerHTML = `
-          <span class="px-2.5 py-1 rounded-full bg-[#30D158]/15 text-[#30D158] border border-[#30D158]/35">Santi: ${santiAttendance.length}</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#6E7BFF]/15 text-[#6E7BFF] border border-[#6E7BFF]/35">Santi: ${santiAttendance.length}</span>
           <span class="px-2.5 py-1 rounded-full bg-[#FF453A]/15 text-[#FF453A] border border-[#FF453A]/35">Chikis: ${chikisAttendance.length}</span>
         `;
       }
@@ -1706,9 +1330,9 @@
       document.getElementById("attendance-list").innerHTML = combinedAttendance.length
         ? combinedAttendance.map(rec => {
             const isChikis = rec.ownerKey === "chikis";
-            const nameColor = isChikis ? "text-[#FF453A]" : "text-[#30D158]";
-            const cardBorder = isChikis ? "border-[#FF453A]/35" : "border-[#30D158]/35";
-            const badgeBg = isChikis ? "bg-[#FF453A]/15 text-[#FF453A] border-[#FF453A]/30" : "bg-[#30D158]/15 text-[#30D158] border-[#30D158]/30";
+            const nameColor = isChikis ? "text-[#FF453A]" : "text-[#6E7BFF]";
+            const cardBorder = isChikis ? "border-[#FF453A]/35" : "border-[#6E7BFF]/35";
+            const badgeBg = isChikis ? "bg-[#FF453A]/15 text-[#FF453A] border-[#FF453A]/30" : "bg-[#6E7BFF]/15 text-[#6E7BFF] border-[#6E7BFF]/30";
             return `
               <div class="glass-sub rounded-2xl p-3.5 border ${cardBorder} flex items-center justify-between gap-3">
                 <div class="min-w-0">
@@ -1716,16 +1340,17 @@
                     <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${badgeBg}">${rec.ownerName}</span>
                     <span class="text-sm font-bold text-white truncate"><span class="${nameColor}">${rec.ownerName}</span> · ${rec.dayLabel}</span>
                   </div>
-                  <div class="text-[11px] text-[#8E8E93] mt-1">${rec.date}${rec.time ? ` · ${rec.time}` : ""}</div>
+                  <div class="text-[11px] text-[#A1A1A6] mt-1">${rec.date}${rec.time ? ` · ${rec.time}` : ""}</div>
                 </div>
-                <button type="button" onclick="window.deleteAttendance('${rec.ownerKey}', '${rec.id}')" class="text-[#8E8E93] hover:text-[#FF453A] text-xs font-bold shrink-0 px-2 py-1 rounded-lg hover:bg-[#FF453A]/10 transition">Borrar</button>
+                <button type="button" onclick="window.deleteAttendance('${rec.ownerKey}', '${rec.id}')" class="text-[#A1A1A6] hover:text-[#FF453A] text-xs font-bold shrink-0 px-2 py-1 rounded-lg hover:bg-[#FF453A]/10 transition">Borrar</button>
               </div>
             `;
           }).join("")
-        : `<div class="bg-black/50 rounded-2xl p-4 text-center border border-white/5"><p class="text-xs text-[#8E8E93]">Aún no hay sesiones finalizadas.</p></div>`;
+        : `<div class="glass-sub rounded-2xl p-4 text-center"><p class="text-xs text-[#A1A1A6]">Aún no hay sesiones finalizadas.</p></div>`;
     }
 
     checkInitialProfileSession();
+    setInterval(checkInitialProfileSession, 60000);
     window.renderAll();
     const syncLabelEl = document.getElementById("sync-label");
     if (syncLabelEl) {
@@ -1733,7 +1358,6 @@
       syncLabelEl.addEventListener("click", () => window.runCloudDiagnostic());
     }
     subscribeToSharedState((sharedState) => { state.sharedData = sharedState; window.renderAll(); });
-    subscribeToAudioRoom();
   </script>
 </body>
 </html>
