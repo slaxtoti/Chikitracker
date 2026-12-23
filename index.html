@@ -158,25 +158,24 @@
     }
     .day-pill-thumb {
       position: absolute;
-      top: 0;
-      bottom: 0;
+      top: 2px;
+      bottom: 2px;
       left: 0;
       border-radius: 9999px;
       pointer-events: none;
       z-index: 0;
-      transition: transform 400ms cubic-bezier(0.22, 1.25, 0.36, 1), width 400ms cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 260ms ease;
+      transition: transform 420ms cubic-bezier(0.22, 1.18, 0.36, 1), width 420ms cubic-bezier(0.22, 1.18, 0.36, 1), box-shadow 260ms ease;
       will-change: transform, width;
     }
     .step-pill-thumb {
       position: absolute;
-      top: 0;
-      bottom: 0;
+      top: 50%;
       left: 0;
       height: 28px;
       border-radius: 9999px;
       pointer-events: none;
       z-index: 0;
-      transition: transform 360ms cubic-bezier(0.22, 1.25, 0.36, 1), width 360ms cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 260ms ease;
+      transition: transform 420ms cubic-bezier(0.22, 1.18, 0.36, 1), width 420ms cubic-bezier(0.22, 1.18, 0.36, 1), box-shadow 260ms ease;
       will-change: transform, width;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -237,7 +236,7 @@
   </div>
 
   <!-- Contenedor Principal -->
-  <div class="max-w-xl mx-auto px-4 pt-4 pb-36">
+  <div class="max-w-xl mx-auto px-4 pt-4 pb-40">
 
     <!-- Header Liquid Glass -->
     <header class="flex items-center justify-between gap-2 mb-4 liquid-pill-bar rounded-[26px] px-3 py-2.5">
@@ -655,7 +654,7 @@
 
     window.addEventListener("online", () => {
       flushRetryQueue();
-      updateSyncIndicator("syncing", "Reconectando con la nube...");
+      updateSyncIndicator("syncing", "Reconectando...");
     });
 
     function updateSyncIndicator(status, text) {
@@ -684,7 +683,7 @@
       writeLocalBackup(nextState);
 
       if (!hasValidFirebaseConfig()) return;
-      updateSyncIndicator("syncing", "Guardando en la nube...");
+      updateSyncIndicator("syncing", "Sincronizando...");
 
       const profileDocPayload = { ...updatedProfile };
       delete profileDocPayload.exercisePhotos;
@@ -713,7 +712,7 @@
 
       try {
         await Promise.all(writes);
-        updateSyncIndicator("online", "Nube OK · guardando en Firebase");
+        updateSyncIndicator("online", "Nube OK");
         flushRetryQueue();
       } catch (err) {
         console.warn("Error sincronizando con Firestore:", err);
@@ -735,13 +734,13 @@
     async function runCloudDiagnostic() {
       if (diagRunning || !hasValidFirebaseConfig()) return;
       diagRunning = true;
-      updateSyncIndicator("syncing", "Probando conexión con Firebase...");
+      updateSyncIndicator("syncing", "Conectando...");
       try {
         await Promise.race([
           setDoc(doc(db, "gym_rooms", `${ROOM_ID}_diag`), { ping: serverTimestamp() }, { merge: true }),
           new Promise((_, reject) => setTimeout(() => reject({ code: "timeout" }), 10000))
         ]);
-        updateSyncIndicator("online", "Nube OK · guardando en Firebase");
+        updateSyncIndicator("online", "Nube OK");
       } catch (err) {
         const code = (err && err.code) || "desconocido";
         updateSyncIndicator("local", `${DIAG_HINTS[code] || "Error de Firebase"} [${code}]`);
@@ -786,8 +785,8 @@
         } else {
           setDoc(roomRef, { profiles: { santi: { ...DEFAULT_SHARED_STATE.profiles.santi, exercisePhotos: {} }, chikis: { ...DEFAULT_SHARED_STATE.profiles.chikis, exercisePhotos: {} } }, updatedAt: serverTimestamp() }, { merge: true }).catch(() => {});
         }
-        if (snapshot.metadata.hasPendingWrites) updateSyncIndicator("syncing", "Subiendo cambios a la nube...");
-        else if (!snapshot.metadata.fromCache) updateSyncIndicator("online", "Nube compartida Santi & Chikis");
+        if (snapshot.metadata.hasPendingWrites) updateSyncIndicator("syncing", "Sincronizando...");
+        else if (!snapshot.metadata.fromCache) updateSyncIndicator("online", "Nube OK");
       }, (err) => {
         const code = (err && err.code) || "desconocido";
         updateSyncIndicator("local", `${DIAG_HINTS[code] || "Modo local respaldado"} [${code}]`);
@@ -1232,19 +1231,38 @@
       else renderProgressView();
     };
 
-    function syncPillThumb(trackId, thumbId, activeBtn, extraClasses = "") {
+    const pillMemory = {};
+
+    function syncPillThumb(trackId, thumbId, activeBtn, isCenteredY = false) {
       const track = document.getElementById(trackId);
       const thumb = document.getElementById(thumbId);
       if (!track || !thumb || !activeBtn) return;
       const trackRect = track.getBoundingClientRect();
       const btnRect = activeBtn.getBoundingClientRect();
       if (!trackRect.width || !btnRect.width) return;
-      const offsetX = btnRect.left - trackRect.left;
-      thumb.style.width = `${btnRect.width}px`;
-      thumb.style.transform = `translateX(${offsetX}px)`;
-      if (extraClasses) {
-        thumb.className = `${thumb.dataset.baseClass || "seg-pill-thumb"} ${extraClasses}`;
+      const targetX = btnRect.left - trackRect.left;
+      const targetW = btnRect.width;
+      const prev = pillMemory[thumbId];
+      const yPrefix = isCenteredY ? "translateY(-50%) " : "";
+
+      if (!prev) {
+        // Animate smoothly from a slight inset origin on first paint (e.g., Monday / Step 1)
+        const startX = Math.max(0, targetX - 18);
+        thumb.style.transition = "none";
+        thumb.style.width = `${Math.max(24, targetW * 0.82)}px`;
+        thumb.style.transform = `${yPrefix}translateX(${startX}px)`;
+        void thumb.offsetWidth;
+        thumb.style.transition = "";
+      } else if (Math.abs(prev.x - targetX) < 0.5 && Math.abs(prev.w - targetW) < 0.5) {
+        // Keep exact position without re-triggering a glitchy slide
+        thumb.style.width = `${targetW}px`;
+        thumb.style.transform = `${yPrefix}translateX(${targetX}px)`;
+        return;
       }
+
+      thumb.style.width = `${targetW}px`;
+      thumb.style.transform = `${yPrefix}translateX(${targetX}px)`;
+      pillMemory[thumbId] = { x: targetX, w: targetW };
     }
 
     function renderUserHeader() {
@@ -1259,7 +1277,7 @@
         thumb.style.backgroundColor = isSanti ? "#6E7BFF" : "#FF453A";
         thumb.style.boxShadow = isSanti ? "0 4px 14px rgba(110, 123, 255, 0.45)" : "0 4px 14px rgba(255, 69, 58, 0.45)";
       }
-      requestAnimationFrame(() => syncPillThumb("user-toggle-track", "user-pill-thumb", isSanti ? btnS : btnC));
+      requestAnimationFrame(() => syncPillThumb("user-toggle-track", "user-pill-thumb", isSanti ? btnS : btnC, false));
     }
 
     function renderDaySelector() {
@@ -1274,7 +1292,7 @@
       }).join("");
       requestAnimationFrame(() => {
         const activeBtn = container.querySelector(`[data-day-idx="${state.selectedDayIndex}"]`);
-        syncPillThumb("day-pills", "day-pill-thumb", activeBtn);
+        syncPillThumb("day-pills", "day-pill-thumb", activeBtn, false);
       });
     }
 
@@ -1313,7 +1331,7 @@
       }).join("");
       requestAnimationFrame(() => {
         const activeStep = stepContainer.querySelector(`[data-step-idx="${state.currentExerciseIdx}"]`);
-        syncPillThumb("exercise-step-pills", "step-pill-thumb", activeStep);
+        syncPillThumb("exercise-step-pills", "step-pill-thumb", activeStep, true);
       });
 
       const ex = day.exercises[state.currentExerciseIdx];
@@ -1337,7 +1355,7 @@
 
       stage.innerHTML = `<article class="glass-card rounded-[28px] p-5 space-y-4">
         <div class="space-y-2">
-          <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold text-[#A1A1A6] uppercase tracking-wider">Ejercicio ${state.currentExerciseIdx + 1} de ${totalEx} · ${ex.focus}</span><a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="glass-sub px-2.5 py-1 rounded-full text-[11px] font-semibold text-white/90">↗ Video</a></div>
+          <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold text-[#A1A1A6] uppercase tracking-wider">Ejercicio ${state.currentExerciseIdx + 1} de ${totalEx} · ${ex.focus}</span><a href="${ytUrl}" target="_blank" rel="noopener noreferrer" aria-label="Ver video en YouTube" title="Ver video en YouTube" class="w-9 h-9 rounded-full glass-sub flex items-center justify-center text-white/90 hover:text-white active:scale-95 transition shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg></a></div>
           <h3 class="text-lg font-extrabold text-white leading-snug">${ex.name}</h3>
           <div class="inline-flex items-center accent-soft-bg border accent-border px-3 py-1 rounded-full"><span class="text-xs font-extrabold accent-text">${ex.repsText}</span></div>
         </div>
