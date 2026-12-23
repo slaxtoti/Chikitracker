@@ -261,7 +261,6 @@
           <span id="audio-sync-badge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/5 text-[#8E8E93]">En espera</span>
         </div>
 
-        <!-- Aviso si el navegador bloquea el autoplay -->
         <div id="autoplay-banner" class="hidden rounded-2xl p-3 bg-amber-500/15 border border-amber-400/30 flex items-center justify-between gap-3">
           <p class="text-[11px] text-amber-100 leading-snug">Hay una pista sonando en la sala. Toca para escucharla sincronizada.</p>
           <button type="button" onclick="window.unlockAndJoinAudio()" class="px-3 py-1.5 rounded-full bg-amber-400 text-black text-[11px] font-extrabold shrink-0 active:scale-95 transition">Unirme</button>
@@ -359,14 +358,14 @@
           <svg class="w-6 h-6 accent-text" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></svg>
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <div id="weeks-card-santi" class="glass-sub rounded-2xl p-4 border">
+          <div id="weeks-card-santi" class="glass-sub rounded-2xl p-4 border border-[#30D158]/30">
             <div class="text-xs font-bold text-[#30D158]">Santi</div>
             <div class="flex items-baseline gap-1.5 mt-1">
               <span id="stat-santi-weeks" class="text-3xl font-extrabold text-white tracking-tight">0</span>
               <span id="stat-santi-weeks-label" class="text-[11px] text-[#8E8E93] font-semibold">semanas</span>
             </div>
           </div>
-          <div id="weeks-card-chikis" class="glass-sub rounded-2xl p-4 border">
+          <div id="weeks-card-chikis" class="glass-sub rounded-2xl p-4 border border-[#FF453A]/30">
             <div class="text-xs font-bold text-[#FF453A]">Chikis</div>
             <div class="flex items-baseline gap-1.5 mt-1">
               <span id="stat-chikis-weeks" class="text-3xl font-extrabold text-white tracking-tight">0</span>
@@ -397,15 +396,29 @@
         <div id="weight-chart-box" class="bg-black/70 rounded-2xl p-3 border border-white/5 min-h-[140px] flex items-center justify-center"></div>
       </section>
 
+      <!-- Historial de Asistencias Desplegable -->
       <section class="glass-card rounded-3xl p-5 space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-base font-extrabold text-white">Historial de Asistencias</h2>
-            <p class="text-xs text-[#8E8E93]">Se registra automáticamente al finalizar tu rutina</p>
+        <button id="attendance-accordion-btn" type="button" onclick="window.toggleAttendanceAccordion()"
+          aria-expanded="false" aria-controls="attendance-accordion-panel"
+          class="w-full flex items-center justify-between gap-3 text-left group">
+          <div class="min-w-0">
+            <h2 class="text-base font-extrabold text-white group-hover:text-white/90 transition">Historial de Asistencias</h2>
+            <p class="text-xs text-[#8E8E93]">Toca para desplegar · Se registra al finalizar tu rutina</p>
           </div>
-          <span id="total-attendance-count" class="text-xs font-bold accent-text accent-soft-bg px-2.5 py-1 rounded-full">0 registros</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="total-attendance-count" class="text-xs font-bold accent-text accent-soft-bg px-2.5 py-1 rounded-full">0 registros</span>
+            <span class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/80">
+              <svg id="attendance-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </span>
+          </div>
+        </button>
+
+        <div id="attendance-accordion-panel" class="hidden pt-1 space-y-3">
+          <div id="attendance-summary-pills" class="flex flex-wrap items-center gap-2 text-[11px] font-bold"></div>
+          <div id="attendance-list" class="space-y-2.5"></div>
         </div>
-        <div id="attendance-list" class="space-y-2.5"></div>
       </section>
     </main>
 
@@ -934,6 +947,7 @@
         } else {
           listEl.innerHTML = audioTracks.map(t => {
             const isActive = t.id === audioRoomState.activeTrackId;
+            const uploaderColor = t.uploadedBy === "Chikis" ? "text-[#FF453A]" : "text-[#30D158]";
             return `
               <div class="glass-sub rounded-2xl p-3 flex items-center justify-between gap-2 ${isActive ? "border accent-border" : ""}">
                 <button type="button" onclick="window.selectAndPlayTrack('${t.id}')" class="flex items-center gap-3 min-w-0 flex-1 text-left">
@@ -942,7 +956,7 @@
                   </div>
                   <div class="min-w-0">
                     <div class="text-xs font-bold ${isActive ? "accent-text" : "text-white"} truncate">${t.title}</div>
-                    <div class="text-[10px] text-[#8E8E93] truncate">Subida por ${t.uploadedBy || "Sala"}${t.durationSec ? ` · ${formatAudioTime(t.durationSec)}` : ""}</div>
+                    <div class="text-[10px] text-[#8E8E93] truncate">Subida por <span class="${uploaderColor} font-bold">${t.uploadedBy || "Sala"}</span>${t.durationSec ? ` · ${formatAudioTime(t.durationSec)}` : ""}</div>
                   </div>
                 </button>
                 <button type="button" onclick="window.deleteAudioTrack('${t.id}')"
@@ -1067,7 +1081,8 @@
       const sRef = storageRef(storage, path);
 
       if (statusEl) statusEl.textContent = "Subiendo 0%...";
-      const uploadTask = uploadBytesResumable(sRef, file, { contentType: file.type || "audio/mpeg" });
+      const contentType = file.type && file.type.startsWith("audio/") ? file.type : "audio/mpeg";
+      const uploadTask = uploadBytesResumable(sRef, file, { contentType });
 
       uploadTask.on("state_changed",
         (snap) => {
@@ -1075,26 +1090,34 @@
           if (statusEl) statusEl.textContent = `Subiendo ${pct}%...`;
         },
         (err) => {
+          const code = err?.code || "desconocido";
           console.error("Error subiendo MP3:", err);
-          if (statusEl) statusEl.textContent = "Error al subir (revisa reglas de Storage)";
-          window.showToast("No se pudo subir el MP3");
+          if (statusEl) statusEl.textContent = `Error [${code}] · revisa reglas de Storage`;
+          window.showToast(`Error al subir (${code})`);
         },
         async () => {
-          const url = await getDownloadURL(uploadTask.snapshot.ref);
-          const cleanTitle = file.name.replace(/\.mp3$/i, "");
-          await setDoc(doc(audioTracksColRef, trackId), {
-            id: trackId,
-            title: cleanTitle,
-            url,
-            storagePath: path,
-            uploadedBy: state.activeUser,
-            createdAt: serverTimestamp(),
-            createdAtMs: Date.now()
-          });
-          if (statusEl) statusEl.textContent = "Se guarda en Firebase Storage para ambos";
-          window.showToast(`MP3 guardado: ${cleanTitle}`);
-          if (!audioRoomState.activeTrackId) {
-            await pushAudioState({ activeTrackId: trackId, isPlaying: false, positionSec: 0 });
+          try {
+            const url = await getDownloadURL(uploadTask.snapshot.ref);
+            const cleanTitle = file.name.replace(/\.mp3$/i, "");
+            await setDoc(doc(audioTracksColRef, trackId), {
+              id: trackId,
+              title: cleanTitle,
+              url,
+              storagePath: path,
+              uploadedBy: state.activeUser,
+              createdAt: serverTimestamp(),
+              createdAtMs: Date.now()
+            });
+            if (statusEl) statusEl.textContent = "Se guarda en Firebase Storage para ambos";
+            window.showToast(`MP3 guardado: ${cleanTitle}`);
+            if (!audioRoomState.activeTrackId) {
+              await pushAudioState({ activeTrackId: trackId, isPlaying: false, positionSec: 0 });
+            }
+          } catch (err) {
+            const code = err?.code || "firestore";
+            console.error("Error guardando metadatos del MP3:", err);
+            if (statusEl) statusEl.textContent = `Error al registrar [${code}]`;
+            window.showToast(`No se pudo registrar (${code})`);
           }
         }
       );
@@ -1231,6 +1254,7 @@
       sessionStartTime: formatTimeNow(),
       selectedVariants: {},
       pendingPhotos: {},
+      attendanceExpanded: false,
       sharedData: mergePhotosIntoState(readLocalBackup(), readLocalPhotos())
     };
 
@@ -1368,6 +1392,16 @@
         if (el) el.className = `flex flex-col items-center justify-center gap-1 transition ${tab === t ? "accent-text" : "text-[#8E8E93]"}`;
       });
       window.renderAll();
+    };
+
+    window.toggleAttendanceAccordion = function() {
+      state.attendanceExpanded = !state.attendanceExpanded;
+      const panel = document.getElementById("attendance-accordion-panel");
+      const btn = document.getElementById("attendance-accordion-btn");
+      const chevron = document.getElementById("attendance-chevron");
+      if (panel) panel.classList.toggle("hidden", !state.attendanceExpanded);
+      if (btn) btn.setAttribute("aria-expanded", String(state.attendanceExpanded));
+      if (chevron) chevron.classList.toggle("rotate-180", state.attendanceExpanded);
     };
 
     window.selectExercise = function(idx) {
@@ -1622,8 +1656,10 @@
       const santiProfile = state.sharedData.profiles.santi || DEFAULT_SHARED_STATE.profiles.santi;
       const chikisProfile = state.sharedData.profiles.chikis || DEFAULT_SHARED_STATE.profiles.chikis;
       const activeProfile = getActiveProfile();
-      const santiSessions = new Set((santiProfile.attendance || []).map(r => r.dayId || r.dayLabel)).size;
-      const chikisSessions = new Set((chikisProfile.attendance || []).map(r => r.dayId || r.dayLabel)).size;
+      const santiAttendance = santiProfile.attendance || [];
+      const chikisAttendance = chikisProfile.attendance || [];
+      const santiSessions = new Set(santiAttendance.map(r => r.dayId || r.dayLabel)).size;
+      const chikisSessions = new Set(chikisAttendance.map(r => r.dayId || r.dayLabel)).size;
 
       document.getElementById("stat-santi-sessions").textContent = `${Math.min(santiSessions, 6)} / 6 sesiones`;
       document.getElementById("bar-santi-sessions").style.width = `${Math.min(100, (santiSessions / 6) * 100)}%`;
@@ -1646,13 +1682,46 @@
       }
 
       const combinedAttendance = [
-        ...(santiProfile.attendance || []).map(r => ({ ...r, ownerKey: "santi", ownerName: "Santi" })),
-        ...(chikisProfile.attendance || []).map(r => ({ ...r, ownerKey: "chikis", ownerName: "Chikis" }))
+        ...santiAttendance.map(r => ({ ...r, ownerKey: "santi", ownerName: "Santi" })),
+        ...chikisAttendance.map(r => ({ ...r, ownerKey: "chikis", ownerName: "Chikis" }))
       ].sort((a, b) => String(b.id).localeCompare(String(a.id)));
 
       document.getElementById("total-attendance-count").textContent = `${combinedAttendance.length} registros`;
+
+      const summaryPills = document.getElementById("attendance-summary-pills");
+      if (summaryPills) {
+        summaryPills.innerHTML = `
+          <span class="px-2.5 py-1 rounded-full bg-[#30D158]/15 text-[#30D158] border border-[#30D158]/35">Santi: ${santiAttendance.length}</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#FF453A]/15 text-[#FF453A] border border-[#FF453A]/35">Chikis: ${chikisAttendance.length}</span>
+        `;
+      }
+
+      const panel = document.getElementById("attendance-accordion-panel");
+      const btn = document.getElementById("attendance-accordion-btn");
+      const chevron = document.getElementById("attendance-chevron");
+      if (panel) panel.classList.toggle("hidden", !state.attendanceExpanded);
+      if (btn) btn.setAttribute("aria-expanded", String(state.attendanceExpanded));
+      if (chevron) chevron.classList.toggle("rotate-180", state.attendanceExpanded);
+
       document.getElementById("attendance-list").innerHTML = combinedAttendance.length
-        ? combinedAttendance.map(rec => `<div class="glass-sub rounded-2xl p-3.5 flex items-center justify-between gap-3"><div><div class="text-sm font-bold text-white">${rec.ownerName} · ${rec.dayLabel}</div><div class="text-[11px] text-[#8E8E93]">${rec.date}</div></div><button type="button" onclick="window.deleteAttendance('${rec.ownerKey}', '${rec.id}')" class="text-[#8E8E93] hover:text-[#FF453A] text-xs font-bold">Borrar</button></div>`).join("")
+        ? combinedAttendance.map(rec => {
+            const isChikis = rec.ownerKey === "chikis";
+            const nameColor = isChikis ? "text-[#FF453A]" : "text-[#30D158]";
+            const cardBorder = isChikis ? "border-[#FF453A]/35" : "border-[#30D158]/35";
+            const badgeBg = isChikis ? "bg-[#FF453A]/15 text-[#FF453A] border-[#FF453A]/30" : "bg-[#30D158]/15 text-[#30D158] border-[#30D158]/30";
+            return `
+              <div class="glass-sub rounded-2xl p-3.5 border ${cardBorder} flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${badgeBg}">${rec.ownerName}</span>
+                    <span class="text-sm font-bold text-white truncate"><span class="${nameColor}">${rec.ownerName}</span> · ${rec.dayLabel}</span>
+                  </div>
+                  <div class="text-[11px] text-[#8E8E93] mt-1">${rec.date}${rec.time ? ` · ${rec.time}` : ""}</div>
+                </div>
+                <button type="button" onclick="window.deleteAttendance('${rec.ownerKey}', '${rec.id}')" class="text-[#8E8E93] hover:text-[#FF453A] text-xs font-bold shrink-0 px-2 py-1 rounded-lg hover:bg-[#FF453A]/10 transition">Borrar</button>
+              </div>
+            `;
+          }).join("")
         : `<div class="bg-black/50 rounded-2xl p-4 text-center border border-white/5"><p class="text-xs text-[#8E8E93]">Aún no hay sesiones finalizadas.</p></div>`;
     }
 
